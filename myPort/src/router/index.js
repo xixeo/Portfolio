@@ -11,36 +11,30 @@ const router = createRouter({
       component: LayoutMain,
       children: [
         {
-          component: () => import('@/views/HomeView.vue'),
-          path: '/',
-          name: 'Home'
-        }
-      ]
-    },
-    {
-      path: '/',
-      name: 'login',
-      component: LayoutLogin,
-      children: [
+          path: '', // 기본 경로는 빈 문자열로 설정
+          name: 'Home',
+          component: () => import('@/views/HomeView.vue')
+        },
         {
-          component: () => import('@/layout/login/LayoutLogin.vue'),
-          path: '/LOGIN',
-          name: 'LOGIN'
+          path: 'Work', // Work의 상대 경로
+          name: 'Work',
+          component: () => import('@/views/Work.vue')
         }
       ]
-    },
+    }
     // {
-    //   path: '/',
-    //   name: 'sub',
-    //   component: Layout,
+    //   path: '/login', // 로그인 경로
+    //   name: 'login',
+    //   component: LayoutLogin,
     //   children: [
     //     {
-    //       component: () => import('@/views/sub.vue'),
-    //       path: '/Sub',
-    //       name: 'Sub'
+    //       path: '', // 로그인 자식 경로도 빈 문자열로 설정
+    //       name: 'LOGIN',
+    //       component: () => import('@/views/Login.vue') // 경로 수정
     //     }
     //   ]
     // }
   ]
 })
+
 export default router
