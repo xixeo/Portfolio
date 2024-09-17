@@ -1,0 +1,321 @@
+@charset "UTF-8";
+@import 'realgrid/dist/realgrid-style.css';
+
+//그리드 row
+
+.rg-data-row {
+  //grid 배경색 및 높이지정
+  background-color: white;
+  height: 36px;
+
+  &.rg-focused-row {
+    background-color: #fafafa;
+    border-top: none !important;
+
+    .rg-data-cell:hover {
+      background-color: #ededed !important;
+    }
+  }
+
+  //RealGrid제공하는 체크박스 체크시 해당 row색상
+  &.rg-checked-row {
+    background-color: #e9edf9;
+
+    .rg-data-cell:hover {
+      background-color: #d9e0f3 !important;
+    }
+  }
+
+  > .rg-data-cell {
+    //editable true -checkbox
+    > .rg-check-renderer {
+      accent-color: #0075ff;
+      opacity: 1;
+    }
+  }
+
+  > .rg-data-readonly-cell {
+    //editable false -checkbox
+    color: #00000050;
+
+    > .rg-check-renderer {
+      accent-color: #000000;
+      opacity: 0.5;
+    }
+  }
+}
+
+//메인 그리드 셀
+.rg-data-cell {
+  border-right: none !important;
+}
+
+//메인 그리드 셀 마우스 오버시
+.rg-data-cell:hover {
+  background-color: #ededed !important;
+}
+
+//그리드 컨텐츠
+.rg-body {
+  font-size: 14px;
+}
+
+//헤더 셀
+.rg-header-cell {
+  background-color: #f4f5f9;
+  font-size: 14px;
+  font-weight: 400;
+  color: #222;
+  height: 35px;
+  border-right: none !important;
+  border-left: none !important;
+  border-color: #d2d5da !important;
+}
+.rg-header .rg-table tr td,
+.rg-rowbarcontainer .rg-table tr td {
+  border-bottom: 1px solid #d2d5da !important;
+}
+
+.rg-head {
+  border-top-left-radius: 3px !important;
+
+  .rg-table tr td,
+  .rg-rowindicator-cell {
+    border-bottom: 1px solid #d2d5da !important;
+  }
+}
+
+.rg-header {
+  border-top-right-radius: 3px !important;
+}
+
+//헤더 셀 포커스
+.rg-header-focus {
+  background-color: #dfe3ef;
+}
+
+//헤더 그룹셀
+.rg-header-group-cell {
+  background-color: #f4f5f9;
+  font-size: 14px;
+  color: #222;
+  font-weight: 400;
+  height: 35px;
+  border-right: none !important;
+  border-left: none !important;
+  border-bottom: 1px solid #dfe3ef !important;
+}
+
+tbody:has(.rg-header-group-cell) {
+  tr:not(:first-child) {
+    .rg-header-cell:nth-child(odd) {
+      border-right: 1px solid #dfe3ef !important;
+    }
+  }
+}
+
+//RealGrid제공하는 좌측 체크바
+.rg-checkbar-cell {
+  border-right: none !important;
+  background-color: white !important;
+}
+
+//좌측 No. 헤더
+.rg-head-cell {
+  border-right: none !important;
+  background-color: #f4f5f9;
+  color: #222;
+}
+
+//No. 셀
+.rg-rowindicator-cell {
+  border-right: none !important;
+  background-color: white !important;
+  width: 80px !important;
+
+  //좌측 No. 헤더 셀 포커스
+  &.rg-rowindicatort-focus {
+    background-color: #fafafa !important;
+  }
+}
+
+//그리드 특정 셀 포커스
+.rg-focus {
+  border: 1px solid #1a40c7;
+}
+
+//그리드 드래그시 셀영역
+.rg-selection {
+  background: rgba(250, 250, 250, 0.2) !important;
+  border: 1px solid #1a40c7;
+}
+
+//전체 그리드 영역
+.rg-root.rg-grid {
+  font-family: 'Pretendard';
+  border: none !important;
+  color: #222;
+}
+
+//텍스트 좌측 정렬
+.column_left {
+  text-align: left;
+  margin-left: 4px;
+}
+
+//포커스되었을때 좌측 checkbar는 클래스가 변경되지않음
+//형제클래스 No.의 변경을 탐지하여 동일레벨의 checkbar cell css변경
+.rg-row-bar {
+  .rg-rowindicator-cell {
+    &.rg-rowindicator-focus {
+      background-color: #fafafa !important;
+
+      + .rg-checkbar-cell {
+        background-color: #fafafa !important;
+      }
+    }
+  }
+}
+
+//셀 에디터 컨테이너 영역
+.rg-editor-container {
+  border: 1px solid #1a40c7;
+}
+
+// .multiline-editor {
+//   white-space : pre-wrap;
+// }
+
+// .multiline-editor-left {
+//   text-align: left;
+//   white-space: pre-wrap;
+// }
+
+// .multiline-editor-pre {
+//   white-space: pre;
+// }
+
+// .multiline-editor-nowrap {
+//   white-space: nowrap;
+// }
+
+// .multiline-editor-pre-line {
+//   white-space: pre-line;
+// }
+
+// .right-column {
+//   text-align: right;
+// }
+
+.left-column {
+  text-align: left;
+}
+
+// .center-column {
+//   text-align: center;
+// }
+
+// .editable_column {
+//   background-color: #EFF8FD;
+// }
+
+// .editable_column-left {
+//   background-color: #EFF8FD;
+//   text-align: left;
+// }
+
+// .editable_column-center {
+//   background-color: #EFF8FD;
+//   text-align: center;
+// }
+
+// .editable_column-right {
+//   background-color: #EFF8FD;
+//   text-align: right;
+// }
+
+// .error_column {
+//   background-color: #f0c2c2;
+// }
+
+// .success_column {
+//   background-color: #58ed8e;
+// }
+
+// .created_column {
+//   background-color: #fffccf;
+// }
+
+// .updated_column {
+//   background-color: #c6f0c2;
+// }
+
+// .rg-popup-item {
+//   height: 30px;
+// }
+
+// .rg-cell-buttons {
+//   margin-right: 3px;
+// }
+
+// /* 2024.01.09 염인식 */
+// .rg_underLine {
+//   text-decoration: underline;
+// }
+
+// /* 2024.01.09 염인식 */
+// .rg_blue {
+//   color: #0000ff;
+// }
+
+// /* 2024.01.10 염인식 */
+// .excelTitle {
+//   border: 1px solid black;
+//   text-align: center;
+//   font-size: 28pt;
+//   font-weight: bold;
+// }
+
+// /* 2024.01.10 염인식 */
+// .export_header_style {
+//   border: 1px solid black;
+//   background-color: lightgray;
+// }
+
+// /* 2024.01.10 염인식 */
+// .export_style {
+//   border: 1px solid black;
+//   background-color: white;
+// }
+
+// /* 2024.01.12 염인식 */
+// .header_validit > .rg-header-renderer {
+//   display: inline;
+// }
+
+// /* 2024.01.12 염인식 */
+// .header_validit::after {
+//   content: '*';
+//   color: red;
+// }
+.button-blue {
+  .rg-button-renderer-button {
+    background: #062f87;
+    color: #ffffff;
+    border-color: #ffffff;
+    width: auto !important;
+    padding: 3px 8px;
+    line-height: 1 !important;
+    border-radius: 3px !important;
+
+    &:hover {
+      background: #062f87;
+      color: #ffffff;
+      border-color: #ffffff;
+      width: auto !important;
+      padding: 3px 8px;
+      line-height: 1 !important;
+      border-radius: 3px !important;
+    }
+  }
+}

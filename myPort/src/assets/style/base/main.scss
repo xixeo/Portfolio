@@ -1,0 +1,53 @@
+/** ✏️ MAIN PAGE CSS  */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+/** ✏️ MAIN PAGE CSS  */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --blue: #102770;
+  --yellow: #ffeba7;
+}
+
+$font-family: 'Pretendard', sans-serif;
+$blue: var(--blue);
+$yellow: var(--yellow);
+
+.v-main:has(.homeView) {
+  $font-size: 280px;
+  $bg-color: #1e2134;
+  $text-color: #30442a;
+  background: $bg-color;
+
+  .homeView {
+    font-family: montserrat;
+    overflow-x: hidden;
+    width: 100%;
+    height: 100vh;
+  }
+}
+/* 작은 화면 (모바일 등) */
+@media (max-width: 767px) {
+  .homeView {
+    .mainText {
+      font-size: 8em;
+    }
+  }
+}
+
+/* 중간 화면 (태블릿 등) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .homeView {
+    .mainText {
+      font-size: 11em;
+    }
+  }
+}
+
+/* 큰 화면 (데스크탑 등) */
+@media (min-width: 1024px) {
+  .homeView {
+    .mainText {
+      font-size: 16em;
+    }
+  }
+}

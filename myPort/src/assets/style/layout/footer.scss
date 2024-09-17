@@ -1,0 +1,30 @@
+/** ✏️ FOOTER CSS  */
+.footer {
+  height: 200px;
+  min-width: 1300px;
+  border-top: solid 1px #f4f5f9;
+
+  .defaultContent {
+    max-width: 1300px;
+  }
+  .btnContainer {
+    height: 40px;
+    position: relative;
+  }
+  .divider {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 12px !important;
+  }
+  .v-btn--size-default {
+    padding: 0 !important;
+    font-size: 16px;
+    font-weight: 700;
+    color: #444;
+  }
+  .v-field--variant-underlined .v-label.v-field-label,
+  .v-field--variant-plain .v-label.v-field-label {
+    top: 15px !important;
+  }
+}
