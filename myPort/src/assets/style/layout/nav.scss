@@ -1,0 +1,113 @@
+/** ✏️ NAVIGATION CSS  */
+
+.menu-bar {
+  box-sizing: border-box;
+  font-size: 1.2rem;
+}
+
+.mobile-menu-bar {
+  box-sizing: border-box;
+  font-size: 1rem;
+
+  .v-list-item__overlay,
+  .v-list-item__underlay {
+    display: none;
+  }
+}
+.menuText {
+  color: #000;
+  transition: color 0.3s;
+  font-weight: 600;
+  line-height: 1.2;
+
+  &:hover {
+    span {
+      color: #948af5;
+    }
+    cursor: pointer;
+  }
+
+  &.work {
+    span {
+      position: relative;
+      margin-left: 4rem;
+
+      &:after {
+        content: '';
+        width: 3rem;
+        height: 2px;
+        background-color: #948af5;
+        position: absolute;
+        left: -50%;
+        top: 50%;
+        transform: translate(-105%, -50%);
+        transition: clip-path 0.5s;
+        clip-path: inset(0 100% 0 0);
+      }
+
+      &:before {
+        content: '';
+        width: 3rem;
+        height: 2px;
+        background-color: #000;
+        position: absolute;
+        left: -50%;
+        top: 50%;
+        transform: translate(-105%, -50%);
+        transition: opacity 0.5s;
+      }
+    }
+
+    &:hover {
+      span:after {
+        clip-path: inset(0 0 0 0); // 호버 시 왼쪽에서 오른쪽으로 드러남
+      }
+    }
+  }
+
+  &.about {
+    span {
+      position: relative;
+      margin-right: 4rem;
+
+      &:after {
+        content: '';
+        width: 3rem;
+        height: 2px;
+        background-color: #948af5;
+        position: absolute;
+        right: -50%;
+        top: 50%;
+        transform: translate(100%, -50%);
+        transition: clip-path 0.5s;
+        clip-path: inset(0 100% 0 0);
+      }
+
+      &:before {
+        content: '';
+        width: 3rem;
+        height: 2px;
+        background-color: #000;
+        position: absolute;
+        right: -50%;
+        top: 50%;
+        transform: translate(100%, -50%);
+        transition: opacity 0.5s;
+      }
+    }
+
+    &:hover {
+      span:after {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+  }
+
+  &.contact {
+    letter-spacing: 0.6rem;
+
+    &:hover {
+      color: #948af5;
+    }
+  }
+}

@@ -1,13 +1,40 @@
 <template>
-  <div class="text-center d-flex justify-space-between slide-up pb-10">
-    <div @click="navigateTo('/Work')" class="menuText work">WORK <span>S</span></div>
-    <div @click="navigateTo('/About')" class="menuText about"><span>A</span>BOUT</div>
-    <div @click="navigateTo('/Contact')" class="menuText contact">CONTACT</div>
+  <div>
+    <div class="d-flex justify-end">
+      <v-btn
+        variant="text"
+        class="menu-btn d-flex d-md-none"
+        @click="toggleSidebar"
+        aria-label="메뉴 열기"
+        ><svg-icon name="menu" />
+      </v-btn>
+    </div>
+    <v-navigation-drawer class="mobile-menu-bar" v-model="isSidebarOpen" location="right">
+      <template v-slot:prepend>
+        <div class="py-16"></div>
+      </template>
+      <v-list class="pl-8">
+        <v-list-item @click="navigateTo('/Work')" class="menuText work"
+          >WORK <span>S</span></v-list-item
+        >
+        <v-list-item @click="navigateTo('/About')" class="menuText about"
+          ><span>A</span>BOUT</v-list-item
+        >
+        <v-list-item @click="navigateTo('/Contact')" class="menuText contact">CONTACT</v-list-item>
+      </v-list>
+    </v-navigation-drawer>
+
+    <div class="text-center d-none d-md-flex justify-space-between slide-up pb-10 menu-bar">
+      <div @click="navigateTo('/Work')" class="menuText work">WORK <span>S</span></div>
+      <div @click="navigateTo('/About')" class="menuText about"><span>A</span>BOUT</div>
+      <div @click="navigateTo('/Contact')" class="menuText contact">CONTACT</div>
+    </div>
   </div>
 </template>
 
 <script>
 import { useRouter } from 'vue-router'
+import { ref } from 'vue'
 
 export default {
   name: 'MenuBar',
@@ -17,118 +44,28 @@ export default {
       default: false
     }
   },
+
   setup(props) {
     const router = useRouter()
+    const isSidebarOpen = ref(false)
+
+    const toggleSidebar = () => {
+      isSidebarOpen.value = !isSidebarOpen.value
+    }
 
     const navigateTo = (path) => {
       router.push(path)
+      isSidebarOpen.value = false // 사이드바 닫기
     }
 
     return {
       navigateTo,
+      toggleSidebar,
+      isSidebarOpen,
       textVisible: props.textVisible // props로부터 값을 가져옴
     }
   }
 }
 </script>
 
-<style lang="scss" scoped>
-.menuText {
-  color: #000;
-  font-size: 1.2rem;
-  transition: color 0.3s;
-  font-weight: 600;
-  line-height: 1.2;
-
-  &:hover {
-    span {
-      color: #948af5;
-    }
-    cursor: pointer;
-  }
-
-  &.work {
-    span {
-      position: relative;
-      margin-left: 4rem;
-
-      &:after {
-        content: '';
-        width: 3rem;
-        height: 2px;
-        background-color: #948af5;
-        position: absolute;
-        left: -50%;
-        top: 50%;
-        transform: translate(-105%, -50%);
-        transition: clip-path 0.5s;
-        clip-path: inset(0 100% 0 0);
-      }
-
-      &:before {
-        content: '';
-        width: 3rem;
-        height: 2px;
-        background-color: #000;
-        position: absolute;
-        left: -50%;
-        top: 50%;
-        transform: translate(-105%, -50%);
-        transition: opacity 0.5s;
-      }
-    }
-
-    &:hover {
-      span:after {
-        clip-path: inset(0 0 0 0); // 호버 시 왼쪽에서 오른쪽으로 드러남
-      }
-    }
-  }
-
-  &.about {
-    span {
-      position: relative;
-      margin-right: 4rem;
-
-      &:after {
-        content: '';
-        width: 3rem;
-        height: 2px;
-        background-color: #948af5;
-        position: absolute;
-        right: -50%;
-        top: 50%;
-        transform: translate(100%, -50%);
-        transition: clip-path 0.5s;
-        clip-path: inset(0 100% 0 0);
-      }
-
-      &:before {
-        content: '';
-        width: 3rem;
-        height: 2px;
-        background-color: #000;
-        position: absolute;
-        right: -50%;
-        top: 50%;
-        transform: translate(100%, -50%);
-        transition: opacity 0.5s;
-      }
-    }
-
-    &:hover {
-      span:after {
-        clip-path: inset(0 0 0 0);
-      }
-    }
-  }
-
-  &.contact {
-    letter-spacing: 0.6rem;
-
-    &:hover {
-      color: #948af5;
-    }
-  }
-}
-</style>
+<style lang="scss" scoped></style>

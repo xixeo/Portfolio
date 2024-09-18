@@ -11,18 +11,188 @@
 $font-family: 'Pretendard', sans-serif;
 $blue: var(--blue);
 $yellow: var(--yellow);
+$font-size: 280px;
+$bg-color: #f0f0f0;
+$text-color: #222;
+$teduri-color: #222;
 
-.v-main:has(.homeView) {
-  $font-size: 280px;
-  $bg-color: #1e2134;
-  $text-color: #30442a;
+.v-main:has(.homeView):not(:has(.portfolio)) {
+  background-color: #000;
+}
+
+.v-main {
   background: $bg-color;
+  font-family: montserrat;
+  overflow-x: hidden;
+  width: 100%;
+  height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+
+  .contentArea {
+    border: 1px solid $teduri-color;
+    border-radius: 16px;
+    width: calc(100vw - 40px);
+    height: calc(100vh - 40px);
+    padding: 40px;
+    padding-top: 30px;
+    box-sizing: border-box;
+    position: fixed;
+    overflow: hidden;
+  }
+
+  .contentArea:has(.homeView):not(:has(.portfolio)) {
+    position: relative;
+
+    .teduri {
+      border: 1px solid #fff;
+      border-radius: 16px;
+      width: calc(100vw - 40px);
+      height: calc(100vh - 40px);
+      padding: 40px;
+      padding-top: 30px;
+      box-sizing: border-box;
+      position: fixed;
+      overflow: hidden;
+    }
+  }
 
   .homeView {
-    font-family: montserrat;
-    overflow-x: hidden;
-    width: 100%;
-    height: 100vh;
+    position: relative;
+
+    .title {
+      .sub-title {
+        font-size: 18rem; /* 기본 폰트 크기 */
+        font-weight: bold;
+        letter-spacing: -1.2rem;
+        text-align: center;
+        top: 50%;
+        position: fixed;
+        transform: translateY(-50%);
+        color: #fff;
+      }
+    }
+
+    .portfolio {
+      position: relative;
+      .name {
+        font-size: 7rem;
+        font-weight: bold;
+        letter-spacing: -0.6rem;
+        text-align: center;
+        top: 45%;
+        position: fixed;
+        //width: 425px;
+        z-index: 1;
+        text-shadow:
+          -1px -1px 0 #e4e4e4,
+          1px -1px 0 #d1d1d1,
+          -1px 1px 0 #ffffff,
+          1px 1px 0 #c6c6c6;
+        border-bottom: 2px solid $teduri-color;
+      }
+      .sub-title {
+        font-size: 7rem;
+        font-weight: bold;
+        letter-spacing: -0.5rem;
+        text-align: center;
+        top: 45%;
+        position: fixed;
+        transform: translateY(-50%);
+        /* 애니메이션 이름 */
+        animation-name: texttext;
+        animation-duration: 3s;
+        animation-iteration-count: 1;
+        z-index: 1;
+      }
+    }
+
+    .slide-up {
+      overflow: hidden;
+      animation: slide-up 0.8s forwards;
+    }
+
+    @keyframes slide-up {
+      0% {
+        clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
+        transform: translateY(100%);
+      }
+      95% {
+        transform: translateY(0%);
+      }
+      100% {
+        clip-path: polygon(0% 00%, 100% 0%, 100% 100%, 0% 100%);
+      }
+    }
+
+    @-webkit-keyframes texttext {
+      0% {
+        text-align: center;
+        top: 50%;
+        font-size: 18rem;
+      }
+      25% {
+        text-align: left;
+        font-size: 18rem;
+        top: 50%;
+      }
+
+      50% {
+        text-align: left;
+        font-size: 7rem;
+        top: 50%;
+      }
+      100% {
+        text-align: left;
+        font-size: 7rem;
+        top: 45%;
+      }
+    }
+
+    ////////////////////////////////////////////////marquee-text
+    .marquee-text {
+      width: 618px;
+      position: fixed;
+      top: 50%;
+      transform: translate(0%, 180%);
+      display: flex;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: 0.3s;
+      font-size: 3rem;
+      font-weight: 500;
+      color: $text-color;
+      //text-shadow:
+      //  -1px -1px 0 #e4e4e4,
+      //  1px -1px 0 #d1d1d1,
+      //  -1px 1px 0 #ffffff,
+      //  1px 1px 0 #c6c6c6;
+
+      //text-shadow:
+      // 1px -1px 0 #c0b9dc,
+      // -1px 1px 0 #7175c8c2,
+      // -1px -1px 0 #6361ffb3,
+      // 1px 1px 0 #5073ff;
+
+      z-index: 2;
+    }
+
+    .marquee-wrap {
+      animation: textLoop 60s linear infinite;
+      padding-right: 1.4881vw;
+    }
+
+    @keyframes textLoop {
+      0% {
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        -webkit-transform: translate3d(-50%, 0, 0);
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
   }
 }
 /* 작은 화면 (모바일 등) */
