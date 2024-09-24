@@ -1,5 +1,8 @@
 <template>
-  <div class="homeView d-flex flex-column">
+  <div
+    @scroll="onScroll"
+    class="homeView d-flex flex-column"
+    style="height: 100vh; overflow-y: auto; overflow-x: hidden">
     <div @animationend="onAnimationEnd" :class="isPortfolioVisible ? 'portfolio' : 'title'">
       <h1 v-if="textVisible" class="name slide-up">YISEO BAEK</h1>
       <div v-if="textVisible4" class="social slide-up">
@@ -19,13 +22,14 @@
       <div class="text-backend">BACKEND</div>
       <div class="border" />
     </div>
-
-    <div class="text-h1 mt-16">project</div>
+    <div class="text-h1 mt-16 project" id="project" style="min-height: 600px">project</div>
+    <div class="text-h1 mt-16 about" id="about" style="min-height: 600px">about</div>
+    <div class="text-h1 mt-16 contact" id="contact" style="min-height: 600px">contact</div>
   </div>
 </template>
 
 <script>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import RollingContent from '@/views/RollingContent.vue'
 import MenuBar from '@/layout/nav/MenuBar.vue'
 
@@ -78,8 +82,47 @@ export default {
       }, 4000) // 시간 조정
     }
 
+    const onScroll = () => {
+      const sections = ['project', 'about', 'contact']
+      let isActive = false // 활성화된 섹션이 있는지 확인
+
+      // HELLO 텍스트를 선택
+      const helloText = document.querySelector('.side-text[data-section="hello"]')
+
+      // 모든 섹션을 순회
+      sections.forEach((section) => {
+        const element = document.getElementById(section)
+        const sideText = document.querySelector(`.side-text[data-section="${section}"]`)
+
+        if (element && sideText) {
+          const rect = element.getBoundingClientRect()
+
+          // 현재 섹션이 화면 중앙에 있는지 확인
+          if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+            sideText.classList.add('active')
+            isActive = true // 활성화된 섹션이 있으면 true로 설정
+            // HELLO에 있는 active 클래스 제거
+            if (helloText) {
+              helloText.classList.remove('active')
+            }
+          } else {
+            sideText.classList.remove('active')
+          }
+        }
+      })
+      // 활성화된 섹션이 없으면 HELLO에 active 클래스 추가
+      if (!isActive && helloText) {
+        helloText.classList.add('active')
+      }
+    }
+
     onMounted(() => {
       changeText(0)
+      window.addEventListener('scroll', onScroll)
+    })
+
+    onBeforeUnmount(() => {
+      window.removeEventListener('scroll', onScroll)
     })
 
     return {
@@ -91,7 +134,9 @@ export default {
       textVisible4,
       onAnimationEnd,
       urls,
-      goToUrl
+      goToUrl,
+      onScroll,
+      scrollToSection
     }
   }
 }

@@ -69,12 +69,23 @@ $teduri-color: #222;
         animation-name: slidetext;
         animation-duration: 3s;
         animation-iteration-count: 1;
-        z-index: 1;
+        z-index: 3;
+
         .side-text {
           color: transparent;
-          -webkit-text-stroke: 1px #fff;
+          -webkit-text-stroke: 1px #7e7e7e;
           font-size: 2.8rem;
+
+          &:hover {
+            cursor: pointer;
+            color: #fff;
+            transition: all 0.5s;
+          }
         }
+      }
+      .side-text.active {
+        color: #fff;
+        transition: all 0.5s;
       }
     }
   }
