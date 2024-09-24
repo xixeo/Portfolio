@@ -136,7 +136,7 @@ export default {
       urls,
       goToUrl,
       onScroll,
-      scrollToSection
+      
     }
   }
 }
