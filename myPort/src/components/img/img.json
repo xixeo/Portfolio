@@ -1,0 +1,17 @@
+[
+  {
+    "src": "@/assets/images/main/01.png",
+    "alt": "pic 1",
+    "caption": "This is picture 1"
+  },
+  {
+    "src": "@/assets/images/main/02.png",
+    "alt": "pic 2",
+    "caption": "This is picture 2"
+  },
+  {
+    "src": "@/assets/images/main/03.png",
+    "alt": "pic 3",
+    "caption": "This is picture 3"
+  }
+]
