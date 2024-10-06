@@ -40,6 +40,10 @@ $teduri-color: #222;
 //     transition: transform 0.5s ease;
 //   }
 // }
+
+ul {
+  list-style: none;
+}
 .v-main:has(.homeView):not(:has(.portfolio)) {
   background-color: #000;
 }

@@ -28,10 +28,11 @@
     <div>
       <div class="tag" id="project" style="min-height: 600px">
         <span class="project px-12">PROJECT</span>
-        <div class="d-flex px-12 mt-16 pt-16 img-box" id="scroll-section">
+
+        <div class="d-flex mt-16 img-box" id="scroll-section">
           <ul class="scroll-box d-flex" ref="scrollBox">
-            <li v-for="(item, index) in items" :key="index" class="mr-16">
-              <a href="">
+            <li v-for="(item, index) in firstRowItems" :key="index" class="mr-4 row">
+              <a :href="item.link">
                 <img :src="item.imgSrc" :alt="item.alt" />
                 <div class="txt">
                   <p>{{ item.title }}</p>
@@ -41,10 +42,10 @@
             </li>
           </ul>
         </div>
-        <div class="d-flex px-12 pt-16 img-box">
+        <div class="d-flex justify-center mt-16 img-box" id="scroll-section3">
           <ul class="d-flex">
-            <li v-for="(item, index) in items" :key="index" class="mr-16">
-              <a href="">
+            <li v-for="(item, index) in secondRowItems" :key="index" class="mr-4 row static">
+              <a :href="item.link">
                 <img :src="item.imgSrc" :alt="item.alt" />
                 <div class="txt">
                   <p>{{ item.title }}</p>
@@ -54,10 +55,10 @@
             </li>
           </ul>
         </div>
-        <div class="d-flex px-12 pt-16 img-box" id="scroll-section2">
+        <div class="d-flex mt-16 img-box" id="scroll-section2">
           <ul class="scroll-box2 d-flex" ref="scrollBox2">
-            <li v-for="(item, index) in items" :key="index" class="mr-16">
-              <a href="">
+            <li v-for="(item, index) in thirdRowItems" :key="index" class="mr-4 row">
+              <a :href="item.link">
                 <img :src="item.imgSrc" :alt="item.alt" />
                 <div class="txt">
                   <p>{{ item.title }}</p>
@@ -71,7 +72,7 @@
       <div class="tag mt-16" id="about" style="min-height: 600px">
         <span class="about">ABOUT</span>
       </div>
-      <div class="tag mt-16 contact" id="contact" style="min-height: 600px">
+      <div class="tag mt-16" id="contact" style="min-height: 600px">
         <span class="contact">CONTACT</span>
       </div>
     </div>
@@ -88,6 +89,13 @@ import img03 from '@/assets/images/main/03.png'
 import img04 from '@/assets/images/main/04.png'
 import img05 from '@/assets/images/main/05.png'
 import img06 from '@/assets/images/main/06.png'
+import img07 from '@/assets/images/main/07.png'
+import img08 from '@/assets/images/main/08.png'
+import img09 from '@/assets/images/main/09.png'
+import img10 from '@/assets/images/main/10.png'
+import img11 from '@/assets/images/main/11.png'
+import img12 from '@/assets/images/main/12.png'
+import img13 from '@/assets/images/main/13.png'
 
 export default {
   name: 'Home',
@@ -139,57 +147,29 @@ export default {
     }
 
     const onScroll = () => {
-      console.log('onScroll1 triggered')
+      console.log('onScroll triggered')
       const scrollSection = document.getElementById('scroll-section')
-
       if (scrollSection) {
         const rect = scrollSection.getBoundingClientRect()
 
-        // scroll-section이 화면 안에 있는지 확인
-        if (rect.top <= window.innerHeight && rect.bottom >= 0) {
-          onScroll2() // scroll-section에 도달했을 때 onScroll2 호출
+        // 스크롤 섹션의 중앙에 도달했을 때 이미지를 중앙으로 이동
+        const sectionCenter = rect.top + rect.height / 2 // 섹션 중앙
+        const windowCenter = window.innerHeight / 2 // 뷰포트 중앙
+
+        // 중앙에 도달했을 때
+        if (sectionCenter <= windowCenter && sectionCenter >= 0) {
+          onScroll2() // 첫 번째 로우 스크롤 이벤트
         }
       }
 
       const scrollSection2 = document.getElementById('scroll-section2')
-
       if (scrollSection2) {
-        const rect = scrollSection2.getBoundingClientRect()
+        const rect2 = scrollSection2.getBoundingClientRect()
 
-        // scroll-section이 화면 안에 있는지 확인
-        if (rect.top <= window.innerHeight && rect.bottom >= 0) {
-          onScroll3() // scroll-section에 도달했을 때 onScroll2 호출
+        // 스크롤 섹션의 중앙에 도달했을 때
+        if (rect2.top <= window.innerHeight) {
+          onScroll3() // 두 번째 로우 스크롤 이벤트
         }
-      }
-
-      const sections = ['project', 'about', 'contact']
-      let isActive = false
-
-      // HELLO 텍스트를 선택
-      const helloText = document.querySelector('.side-text[data-section="hello"]')
-
-      sections.forEach((section) => {
-        const element = document.getElementById(section)
-        const sideText = document.querySelector(`.side-text[data-section="${section}"]`)
-
-        if (element && sideText) {
-          const rect = element.getBoundingClientRect()
-
-          // 현재 섹션이 화면 중앙에 있는지 확인
-          if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
-            sideText.classList.add('active')
-            isActive = true
-            if (helloText) {
-              helloText.classList.remove('active')
-            }
-          } else {
-            sideText.classList.remove('active')
-          }
-        }
-      })
-
-      if (!isActive && helloText) {
-        helloText.classList.add('active')
       }
     }
 
@@ -201,11 +181,12 @@ export default {
       if (scrollBox && scrollSection) {
         const rect = scrollSection.getBoundingClientRect()
 
-        // scroll-section의 top 위치를 기준으로 transform 값 계산
-        const transformValue = Math.max(0, rect.top * -1 + window.innerHeight / 2) / 20 - 20 // 20% 왼쪽으로 이동 // 음수로 이동
-        console.log('Transform Value:', transformValue)
-
-        scrollBox.style.transform = `translateX(${transformValue}vw)`
+        // 스크롤 섹션의 top 위치를 기준으로 transform 값 계산
+        if (rect.top <= window.innerHeight) {
+          // 요소가 뷰포트에 들어왔을 때
+          const transformValue = Math.max(-120, (rect.top * -1.5) / 50) - 5 // 스크롤에 따라 이동
+          scrollBox.style.transform = `translateX(${transformValue}vw)` // 이동값 적용
+        }
       }
     }
 
@@ -217,51 +198,107 @@ export default {
       if (scrollBox && scrollSection) {
         const rect = scrollSection.getBoundingClientRect()
 
-        // scroll-section의 top 위치를 기준으로 transform 값 계산
-        const transformValue = Math.max(0, rect.top * -1 + window.innerHeight / 2) / 20 + 20
-        console.log('Transform Value:', transformValue)
-
-        scrollBox.style.transform = `translateX(-${transformValue}vw)`
+        // 스크롤 섹션의 top 위치를 기준으로 transform 값 계산
+        if (rect.top <= window.innerHeight) {
+          // 요소가 뷰포트에 들어왔을 때
+          const transformValue = Math.max(-100, (rect.top * -1.5) / 50) + 50 // 20으로 이동 조정
+          scrollBox.style.transform = `translateX(-${transformValue}vw)` // 이동값 적용
+        }
       }
     }
 
-    // items 배열에 이미지를 추가
-    const items = ref([
+    // 각 row에 맞는 items 배열
+    const firstRowItems = ref([
       {
-        imgSrc: img01, // import한 이미지 사용
+        imgSrc: img01,
         alt: '나의 전력량',
         title: '나의 전력량',
-        description: 'FRONTEND / React.js / JavaScript'
+        description: 'FRONTEND / React.js / JavaScript',
+        link: 'a.com'
       },
       {
-        imgSrc: img02, // import한 이미지 사용
+        imgSrc: img02,
         alt: 'FEMS',
         title: 'FEMS',
-        description: 'PUBLISHING / Vue.js'
+        description: 'PUBLISHING / Vue.js',
+        link: 'b.com'
       },
       {
-        imgSrc: img03, // import한 이미지 사용
-        alt: '세이프위즈',
-        title: '세이프위즈',
-        description: 'PUBLISHING / Vue.js'
+        imgSrc: img03,
+        alt: 'SafeWiz',
+        title: 'SafeWiz',
+        description: 'PUBLISHING / Vue.js',
+        link: 'c.com'
       },
       {
-        imgSrc: img04, // import한 이미지 사용
-        alt: '세이프위즈',
-        title: '세이프위즈',
-        description: 'PUBLISHING / Vue.js'
+        imgSrc: img04,
+        alt: 'i-BMS',
+        title: 'i-BMS',
+        description: 'PUBLISHING / Vue.js',
+        link: 'd.com'
+      },
+      { imgSrc: img05, alt: 'HRMS', title: 'HRMS', description: 'DESIGN', link: 'e.com' }
+    ])
+
+    const secondRowItems = ref([
+      {
+        imgSrc: img06,
+        alt: 'SAMNOK',
+        title: 'SAMNOK',
+        description: 'PUBLISHING / Vue.js',
+        link: 'f.com'
       },
       {
-        imgSrc: img05, // import한 이미지 사용
-        alt: '세이프위즈',
-        title: '세이프위즈',
-        description: 'PUBLISHING / Vue.js'
+        imgSrc: img07,
+        alt: 'KAIST IOT MONITORING',
+        title: 'KAIST IOT MONITORING',
+        description: 'DESIGN / PUBLISHING / Vue.js',
+        link: 'g.com'
       },
       {
-        imgSrc: img06, // import한 이미지 사용
-        alt: '세이프위즈',
-        title: '세이프위즈',
-        description: 'PUBLISHING / Vue.js'
+        imgSrc: img08,
+        alt: '울주군청 스마트 물자관리 시스템',
+        title: '울주군청 스마트 물자관리 시스템',
+        description: 'DESIGN / PUBLISHING / Vue.js',
+        link: 'h.com'
+      }
+    ])
+
+    const thirdRowItems = ref([
+      {
+        imgSrc: img09,
+        alt: 'ETRI',
+        title: 'ETRI',
+        description: 'DESIGN /PUBLISHING / JavaScript',
+        link: 'i.com'
+      },
+      {
+        imgSrc: img10,
+        alt: '울주군청 방재창고 물품관리 시스템2',
+        title: '울주군청 방재창고 물품관리 시스템2',
+        description: 'DESIGN /PUBLISHING / Vue.js',
+        link: 'j.com'
+      },
+      {
+        imgSrc: img11,
+        alt: '대경케스팅',
+        title: '대경케스팅',
+        description: 'DESIGN / PUBLISHING / Vue.js',
+        link: 'k.com'
+      },
+      {
+        imgSrc: img12,
+        alt: '울주군청 방재창고 물품관리 시스템',
+        title: '울주군청 방재창고 물품관리 시스템',
+        description: 'DESIGN / PUBLISHING / Vue.js',
+        link: 'l.com'
+      },
+      {
+        imgSrc: img13,
+        alt: 'ETRI',
+        title: 'ETRI',
+        description: 'DESIGN / PUBLISHING / JavaScript',
+        link: 'm.com'
       }
     ])
 
@@ -287,31 +324,65 @@ export default {
       onScroll,
       onScroll2,
       onScroll3,
-      items
+      firstRowItems,
+      secondRowItems,
+      thirdRowItems
     }
   }
 }
 </script>
 
 <style lang="scss" scoped>
-.scroll-box {
+#scroll-section,
+#scroll-section2 {
   display: flex; // Flexbox로 변경
   flex-direction: row; // 이미지들을 가로로 배치
   align-items: flex-start; // 이미지의 상단을 맞추어 배치
-  width: 200%; // 전체 너비를 사용하도록 설정
+  width: 150%; // 전체 너비를 사용하도록 설정
   overflow-x: hidden; // 가로 스크롤을 가능하게 설정
 }
 
-.scroll-box img {
-  width: auto; // 비율에 맞춰 가로 크기 조정
-  max-height: 100%; // 컨테이너의 높이에 맞게 조정
-  height: auto; // 비율에 맞춰 높이 자동 조정
-  margin-right: 20px; // 이미지 간격 조정
+#scroll-section3 {
+  display: flex; // Flexbox로 변경
+  flex-direction: row; // 이미지들을 가로로 배치
+  align-items: flex-start; // 이미지의 상단을 맞추어 배치
+  overflow-x: hidden; // 가로 스크롤을 가능하게 설정
+}
+
+a {
+  display: block; // a 태그를 블록으로 설정하여 전체 영역을 클릭 가능하게 함
+  width: 100%;
+  //height: 150px;
+}
+
+.img-box img {
+  object-fit: cover; // 이미지 비율 유지
+}
+
+.img-box li {
+  position: relative; // 자식 요소의 절대 위치를 위한 relative 설정
+}
+
+.txt {
+  position: absolute; // 절대 위치 설정
+  top: 0; // 아래쪽 정렬
+  left: 0;
+  right: 0;
+  color: white; // 텍스트 색상
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8); // 배경색 (검정, 투명도)
+  opacity: 0; // 기본 상태에서 숨김
+  transition: opacity 0.3s ease; // 부드러운 전환 효과
+}
+
+// 모든 row에 대한 호버 효과
+.img-box li:hover .txt {
+  opacity: 1; // 호버 시 보이도록 설정
 }
 
 #scroll-section {
   display: flex; // Flexbox로 변경
   flex-direction: column; // 세로로 쌓이게 설정
-  min-height: 300px; // 최소 높이 설정 (필요에 따라 조정)
 }
 </style>
