@@ -4,7 +4,12 @@ import LayoutLogin from '@/layout/login/LayoutLogin.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  scrollBehavior(to, from, savedPosition) {
+    return savedPosition || (to.hash ? { el: to.hash } : { top: 0 })
+  },
   routes: [
+    { path: '/projects/:slug', name: 'project', component: () => import('@/views/ProjectDetail.vue') },
+    { path: '/admin', component: () => import('@/views/PortfolioAdmin.vue') },
     {
       path: '/',
       name: 'main',
