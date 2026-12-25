@@ -39,7 +39,7 @@ onMounted(async () => {
     <section id="journey" class="journey">
       <div class="journey__intro">
         <h2>경계를 넘어,<br />가능성을 넓히다.</h2>
-        <p>지금은 쇼우테크 기업부설연구소 전임연구원으로, 프론트엔드를 중심으로 풀스택 개발을 합니다.</p>
+        <p>2024년 2월부터 쇼우테크 기업부설연구소 전임연구원으로 일하며, 프론트엔드를 중심으로 풀스택 개발을 합니다.</p>
         <p>주로 쓰는 기술은 Vue 3, TypeScript, SCSS, Java, Spring Boot, Python, Figma입니다.</p>
       </div>
       <CareerPath />
@@ -52,7 +52,7 @@ onMounted(async () => {
     <section id="contact" class="contact">
       <div class="contact__row">
         <h2>좋은 아이디어를<br />함께 현실로.</h2>
-        <a class="contact__mail" href="mailto:hello@yiseo.dev">hello@yiseo.dev</a>
+        <a class="contact__mail" href="mailto:rud3419@naver.com">rud3419@naver.com</a>
       </div>
       <p class="contact__name" aria-hidden="true">YISEO</p>
       <footer>
