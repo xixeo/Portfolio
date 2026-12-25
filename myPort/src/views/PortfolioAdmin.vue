@@ -103,7 +103,7 @@ function remove(project) {
 
 <template>
   <main class="portfolio-page">
-    <div class="section-shell portfolio-subpage admin-studio">
+    <div class="portfolio-subpage admin-studio">
       <RouterLink to="/">← 포트폴리오</RouterLink>
       <h1>프로젝트 관리</h1>
       <p v-if="error" role="alert">{{ error }}</p>

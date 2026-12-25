@@ -347,11 +347,11 @@ src/
 
 구현된 목업:
 
-- 다크 그라디언트 히어로
-- `I DESIGN. I BUILD. I CONNECT.` 카피
-- 경력 전환 타임라인
-- 교차형 프로젝트 카드
-- `주도`, `참여`, `협업` 기여도 배지
+- 흑백과 포인트 컬러 1색, 큰 글자와 얇은 선을 쓰는 밝은 화면 (2026-12-25 전면 개편)
+- `I design. I build. I connect.` 카피
+- 경력 전환 목록
+- 역할 필터가 있는 연도별 아코디언 프로젝트 목록
+- `주도`, `참여`, `협업` 기여도 표
 - 샘플 프로젝트 데이터 분리
 - 반응형 SCSS
 - Contact CTA
@@ -361,8 +361,8 @@ src/
 ```text
 src/views/Home.vue
 src/components/portfolio/CareerPath.vue
-src/components/portfolio/ContributionBadge.vue
-src/components/portfolio/ProjectCard.vue
+src/components/portfolio/ContributionTable.vue
+src/components/portfolio/ProjectList.vue
 src/data/projects.js
 src/assets/style/pages/portfolio.scss
 ```
@@ -414,7 +414,7 @@ npm run dev -- --host 0.0.0.0 --port 3000 --strictPort
 ## 15. 다른 AI를 위한 주의사항
 
 - 현재 확정된 Vue 3 + Vite + SCSS 방향을 임의로 React 또는 다른 프레임워크로 변경하지 않는다.
-- 현재 목업 디자인을 기준으로 발전시키며, 전체 디자인을 새로 교체하지 않는다.
+- 2026-12-25에 개편한 현재 디자인을 기준으로 발전시키며, 전체 디자인을 새로 교체하지 않는다.
 - 프로젝트 콘텐츠를 화면 컴포넌트에 하드코딩하지 않는다.
 - 새 컴포넌트를 만들기 전에 기존 공통 컴포넌트로 처리할 수 있는지 확인한다.
 - 사용자의 기존 변경사항과 저장소 파일을 보존한다.

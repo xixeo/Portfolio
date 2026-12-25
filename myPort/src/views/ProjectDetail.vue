@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import ContributionBadge from '@/components/portfolio/ContributionBadge.vue'
+import ContributionTable from '@/components/portfolio/ContributionTable.vue'
 import { listPublicProjects } from '@/services/projects'
 
 const route = useRoute()
@@ -19,30 +19,35 @@ onMounted(async () => {
 
 <template>
   <main class="portfolio-page">
-    <div class="section-shell portfolio-subpage">
-      <RouterLink :to="{ name: 'Home', hash: '#projects' }">← 프로젝트 목록</RouterLink>
-      <p v-if="failed" role="alert">프로젝트를 불러오지 못했습니다.</p>
-      <p v-else-if="!projects" role="status">프로젝트를 불러오는 중입니다.</p>
-      <p v-else-if="!project">프로젝트를 찾을 수 없습니다.</p>
-      <article v-else class="case-study motion-enter">
-        <p class="eyebrow">{{ project.sample ? '샘플 프로젝트 · ' : '' }}{{ project.type }}</p>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <RouterLink class="top-nav__brand" to="/">YISEO</RouterLink>
+      <div class="top-nav__links"><RouterLink :to="{ name: 'Home', hash: '#projects' }">프로젝트 목록</RouterLink></div>
+    </nav>
+    <p v-if="failed" class="portfolio-subpage" role="alert">프로젝트를 불러오지 못했습니다.</p>
+    <p v-else-if="!projects" class="portfolio-subpage" role="status">프로젝트를 불러오는 중입니다.</p>
+    <p v-else-if="!project" class="portfolio-subpage">프로젝트를 찾을 수 없습니다.</p>
+    <article v-else class="case-study">
+      <header>
         <h1>{{ project.title }}</h1>
-        <p>{{ project.year }} · {{ project.duration }}</p>
-        <p>{{ project.summary }}</p>
+        <div class="case-study__meta">
+          <span>{{ project.sample ? '샘플 프로젝트 · ' : '' }}{{ project.type }}</span>
+          <span>{{ project.year }} · {{ project.duration }}</span>
+        </div>
+      </header>
+      <div class="case-study__overview" :class="{ 'case-study__overview--text': !project.image }">
         <img v-if="project.image" :src="project.image" :alt="`${project.title} 프로젝트 화면`" />
-        <h2>기여 범위</h2>
-        <ul class="case-study__roles">
-          <li v-for="item in project.contributions" :key="item.label">
-            <ContributionBadge v-if="item.level !== 'none'" v-bind="item" />
-            <span v-else>{{ item.label }} · 해당 없음</span>
-            <p v-if="item.description">{{ item.description }}</p>
-          </li>
-        </ul>
-        <h2>기술 스택</h2><p>{{ project.stack.join(' · ') }}</p>
-        <section v-for="(body, heading) in project.details" :key="heading">
-          <template v-if="body"><h2>{{ heading }}</h2><p class="case-study__text">{{ body }}</p></template>
+        <div>
+          <p class="case-study__summary">{{ project.summary }}</p>
+          <h2>기여 범위</h2>
+          <ContributionTable :contributions="project.contributions" :stack="project.stack" />
+        </div>
+      </div>
+      <template v-for="(body, heading) in project.details" :key="heading">
+        <section v-if="body" class="case-study__story">
+          <h2>{{ heading }}</h2>
+          <p>{{ body }}</p>
         </section>
-      </article>
-    </div>
+      </template>
+    </article>
   </main>
 </template>
