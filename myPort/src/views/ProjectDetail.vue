@@ -30,8 +30,8 @@ onMounted(async () => {
       <header>
         <h1>{{ project.title }}</h1>
         <div class="case-study__meta">
-          <span>{{ project.sample ? '샘플 프로젝트 · ' : '' }}{{ project.type }}</span>
-          <span>{{ project.year }} · {{ project.duration }}</span>
+          <span>{{ project.type }}</span>
+          <span>{{ project.duration || project.year }}</span>
         </div>
       </header>
       <div class="case-study__overview" :class="{ 'case-study__overview--text': !project.image }">
@@ -40,6 +40,9 @@ onMounted(async () => {
           <p class="case-study__summary">{{ project.summary }}</p>
           <h2>기여 범위</h2>
           <ContributionTable :contributions="project.contributions" :stack="project.stack" />
+          <p v-if="project.links?.length" class="case-study__links">
+            <a v-for="link in project.links" :key="link.url" class="text-link" :href="link.url">{{ link.label }}</a>
+          </p>
         </div>
       </div>
       <template v-for="(body, heading) in project.details" :key="heading">

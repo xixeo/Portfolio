@@ -31,7 +31,7 @@ onMounted(async () => {
         <span class="hero__line"><span>I connect.</span></span>
       </h1>
       <div class="hero__intro">
-        <p>보기 좋은 화면을 설계하는 데서 시작해, 이제는 서비스 전체를 구현합니다.</p>
+        <p>화면을 디자인하는 일에서 시작해 퍼블리싱과 프론트엔드를 거쳐, 지금은 서버와 배포까지 맡는 개발자입니다.</p>
         <a class="text-link" href="#projects">프로젝트 보기</a>
       </div>
       <div class="hero__meta"><span>Design-sensitive full-stack developer</span><span>Seoul</span></div>
@@ -39,7 +39,8 @@ onMounted(async () => {
     <section id="journey" class="journey">
       <div class="journey__intro">
         <h2>경계를 넘어,<br />가능성을 넓히다.</h2>
-        <p>시각적 완성도부터 사용자 경험, 견고한 코드와 데이터까지. 서로 다른 관점을 하나의 서비스로 연결해 왔습니다.</p>
+        <p>지금은 쇼우테크 기업부설연구소 전임연구원으로, 프론트엔드를 중심으로 풀스택 개발을 합니다.</p>
+        <p>주로 쓰는 기술은 Vue 3, TypeScript, SCSS, Java, Spring Boot, Python, Figma입니다.</p>
       </div>
       <CareerPath />
     </section>
@@ -55,8 +56,8 @@ onMounted(async () => {
       </div>
       <p class="contact__name" aria-hidden="true">YISEO</p>
       <footer>
-        <span>© 2025 YISEO BAEK</span>
-        <div><a href="https://github.com/xixeo">GitHub</a><a href="#">Notion</a><RouterLink to="/admin">Admin</RouterLink></div>
+        <span>© 2026 YISEO BAEK</span>
+        <div><a href="https://github.com/xixeo">GitHub</a><RouterLink to="/admin">Admin</RouterLink></div>
       </footer>
     </section>
   </main>
