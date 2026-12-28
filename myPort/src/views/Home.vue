@@ -34,7 +34,7 @@ onMounted(async () => {
         <p>화면을 디자인하는 일에서 시작해 퍼블리싱과 프론트엔드를 거쳐, 지금은 서버와 배포까지 맡는 개발자입니다.</p>
         <a class="text-link" href="#projects">프로젝트 보기</a>
       </div>
-      <div class="hero__meta"><span>Design-sensitive full-stack developer</span><span>Seoul</span></div>
+      <p class="hero__meta">Design-sensitive full-stack developer</p>
     </section>
     <section id="journey" class="journey">
       <div class="journey__intro">

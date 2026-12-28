@@ -88,9 +88,6 @@ body { margin: 0; background: $paper; color: $ink; }
   &__intro { position: absolute; top: 32px; right: var(--gutter); width: 270px; }
   &__intro .text-link { margin-top: 16px; }
   &__meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
     padding: 18px var(--gutter);
     border-top: 1px solid $ink;
     font-size: 15px;
