@@ -2,7 +2,7 @@
 import CareerPath from '@/components/portfolio/CareerPath.vue'
 import ProjectList from '@/components/portfolio/ProjectList.vue'
 import { isAdmin } from '@/services/admin'
-import { projectStore } from '@/services/projects'
+import { fetchProjects, projectStore } from '@/services/projects'
 import { siteContent } from '@/services/siteContent'
 
 const lines = (text) => text.split('\n').map((line) => line.trim()).filter(Boolean)
@@ -36,7 +36,8 @@ const lines = (text) => text.split('\n').map((line) => line.trim()).filter(Boole
     <section id="projects" class="projects">
       <h2>{{ siteContent.projectsTitle }}</h2>
       <p v-if="isAdmin && projectStore.needsSetup" class="admin-notice" role="status">프로젝트를 DB로 옮기는 SQL을 실행하면 이 화면에서 바로 등록하고 수정할 수 있습니다.</p>
-      <p v-else-if="isAdmin && projectStore.error" class="admin-notice" role="alert">프로젝트를 불러오지 못해 수정할 수 없습니다. {{ projectStore.error }}</p>
+      <p v-else-if="isAdmin && projectStore.error" class="admin-notice" role="alert">프로젝트를 불러오지 못해 수정할 수 없습니다. {{ projectStore.error }} <button type="button" class="admin-button" @click="fetchProjects">다시 불러오기</button></p>
+      <p v-else-if="isAdmin && !projectStore.editable" class="admin-notice" role="status">수정할 수 있도록 프로젝트를 불러오는 중입니다.</p>
       <ProjectList :projects="projectStore.list" />
     </section>
     <section id="contact" class="contact">

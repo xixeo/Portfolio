@@ -3,7 +3,8 @@ import { projects as codeProjects } from '@/data/projects'
 import { isAdmin, sessionReady } from './admin'
 import { result, supabase } from './supabase'
 
-const LOAD_TIMEOUT = 5000
+// 처음 연결할 때 7초 가까이 걸리기도 한다. 화면은 이 응답을 기다리지 않으므로 넉넉하게 둔다.
+const LOAD_TIMEOUT = 20000
 const FIRST_VISIT_WAIT = 1500
 const CACHE_KEY = 'projects'
 const MISSING_COLUMN = '42703'
@@ -54,6 +55,7 @@ const show = (list) => {
 let latest = 0
 export async function fetchProjects() {
   const turn = ++latest
+  projectStore.error = ''
   await sessionReady
   const admin = isAdmin.value
   try {
@@ -62,7 +64,7 @@ export async function fetchProjects() {
     const list = await result(request.abortSignal(AbortSignal.timeout(LOAD_TIMEOUT)))
     if (turn !== latest) return
     show(list.map(normalize))
-    Object.assign(projectStore, { editable: admin, needsSetup: false, error: '' })
+    Object.assign(projectStore, { editable: admin, needsSetup: false })
   } catch (cause) {
     if (turn !== latest) return
     console.warn('프로젝트를 불러오지 못했습니다.', cause)
