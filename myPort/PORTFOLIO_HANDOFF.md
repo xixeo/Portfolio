@@ -5,7 +5,8 @@
 ## 최신 구현 및 운영 설정
 
 - 공개 홈에 히어로, 오로라, 경력 및 카드 진입 모션을 적용했다. `prefers-reduced-motion`에서는 이 효과를 끈다.
-- 프로젝트 상세는 `/projects/:slug`, 관리 화면은 `/admin`에서 열린다. Supabase 설정 전에는 공개 화면에 샘플을 표시한다.
+- 프로젝트 상세는 `/projects/:slug`, 관리 화면은 `/admin`에서 열린다. Supabase 설정 전에는 `src/data/projects.js`의 실제 프로젝트 28개를 표시한다.
+- 고객사 이름은 글과 이미지 모두에서 가린다. 새 화면 캡처는 이름, 로고, 주소가 없는지 확인한 뒤 `src/assets/images/projects`에 넣는다.
 - Supabase 프로젝트에 `supabase/migrations/20250101000000_portfolio.sql`을 적용하고 Auth에서 관리자 계정을 만든다. 서버 측 관리 도구에서 해당 계정의 `app_metadata.portfolio_admin`을 JSON 불리언 `true`로 설정한다. 권한을 설정한 뒤 다시 로그인해야 새 토큰에 반영된다.
 - `.env.example`의 두 변수를 로컬 환경 및 Vercel에 설정한다. 브라우저에는 Supabase의 publishable 키만 제공한다.
 - 프로젝트 이미지는 공개 버킷에 저장된다. 비공개 프로젝트와 삭제된 프로젝트는 목록에서 빠지지만 이미지 URL 자체는 계속 접근할 수 있으므로 공개 가능한 이미지만 업로드한다.
@@ -352,7 +353,7 @@ src/
 - 경력 전환 목록
 - 역할 필터가 있는 연도별 아코디언 프로젝트 목록
 - `주도`, `참여`, `협업` 기여도 표
-- 샘플 프로젝트 데이터 분리
+- 실제 프로젝트 데이터 분리 (대표 6개, 그 밖의 22개)
 - 반응형 SCSS
 - Contact CTA
 
@@ -392,7 +393,6 @@ npm run dev -- --host 0.0.0.0 --port 3000 --strictPort
 - Supabase 프로젝트 생성 및 연동
 - 데이터베이스 스키마와 RLS 정책
 - 이미지 업로드
-- 실제 프로젝트 콘텐츠 입력
 - Vercel 배포 설정
 - SEO 및 Open Graph 메타데이터
 - 테스트 자동화

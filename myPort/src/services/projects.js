@@ -3,11 +3,6 @@ import { projects } from '@/data/projects'
 
 const { VITE_SUPABASE_URL: url, VITE_SUPABASE_PUBLISHABLE_KEY: key } = import.meta.env
 export const supabase = url && key ? createClient(url, key) : null
-const samples = projects.map((project) => ({
-  ...project,
-  slug: project.title.toLowerCase().replaceAll(' ', '-'),
-  sample: true
-}))
 
 export async function result(request) {
   const { data, error } = await request
@@ -16,7 +11,7 @@ export async function result(request) {
 }
 
 export function listPublicProjects() {
-  if (!supabase) return Promise.resolve(samples)
+  if (!supabase) return Promise.resolve(projects)
   return result(supabase.from('projects').select().eq('published', true)
     .is('deleted_at', null).order('featured', { ascending: false }).order('sort_order').order('title'))
 }

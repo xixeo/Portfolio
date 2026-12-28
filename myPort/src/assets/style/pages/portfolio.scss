@@ -111,6 +111,7 @@ body { margin: 0; background: $paper; color: $ink; }
   p { color: $on-dark-muted; }
   &__intro { padding: 112px 48px 112px var(--gutter); border-right: 1px solid $on-dark-line; }
   &__intro p { max-width: 400px; margin-top: 32px; }
+  &__intro p + p { margin-top: 12px; }
 
   @include mobile {
     grid-template-columns: 1fr;
@@ -167,22 +168,40 @@ body { margin: 0; background: $paper; color: $ink; }
   }
 }
 
+.project-list__more {
+  width: 100%;
+  min-height: 64px;
+  margin-top: 24px;
+  border: 1px solid $ink;
+  background: transparent;
+  font-weight: 700;
+  &:hover { background: $soft; }
+}
+
 .project-item {
   margin-top: 12px;
 
   h3 { font: inherit; }
   &__bar {
     display: grid;
-    grid-template-columns: 110px 1fr auto 56px;
+    grid-template-columns: 90px 168px 1fr auto 56px;
     align-items: stretch;
     width: 100%;
-    min-height: 76px;
+    min-height: 116px;
     padding: 0 0 0 24px;
     border: 0;
     background: $soft;
     text-align: left;
     > span { align-self: center; }
     &:hover { background: #e6e6e8; }
+  }
+  &__thumb {
+    height: 92px;
+    margin-right: 28px;
+    border: 1px solid $line;
+    background: $paper;
+    img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    &:empty { visibility: hidden; }
   }
   &__title { padding-block: 10px; font-size: 26px; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
   &__type { margin-inline: 24px 28px; color: $muted; font-size: 15px; }
@@ -209,19 +228,154 @@ body { margin: 0; background: $paper; color: $ink; }
     gap: 56px;
     align-items: start;
     padding-block: 40px 64px;
-    img { display: block; width: 100%; border: 1px solid $line; }
+    > * { min-width: 0; }
+    &--text { grid-template-columns: minmax(0, 760px); }
   }
+  .project-item__duration { margin-bottom: 8px; color: $muted; font-size: 15px; }
   &__summary { font-size: 19px; }
   .contribution-table { margin-top: 32px; }
   .text-link { margin-top: 28px; }
 
   @include mobile {
-    &__bar { grid-template-columns: 56px 1fr 56px; min-height: 68px; padding-left: 14px; font-size: 15px; }
-    &__title { font-size: 20px; }
+    &__bar { grid-template-columns: 104px 1fr 48px; min-height: 84px; padding-left: 10px; }
+    &__year { display: none; }
+    &__thumb { height: 60px; margin-right: 14px; }
+    &__title { padding-right: 12px; font-size: 20px; }
     &__type { display: none; }
     &__panel { grid-template-columns: 1fr; gap: 28px; padding-block: 28px 48px; }
   }
 }
+
+// 화면 캡처 갤러리. 크기는 갤러리 폭(cqw)에 비례하므로 목록과 상세 화면 어디에 넣어도 된다.
+.project-gallery {
+  &__stage { position: relative; container-type: inline-size; }
+  &__track {
+    --screen: 84cqw;
+    --phone: max(25cqw, 170px);
+
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 0;
+    padding: 36px 0;
+    overflow-x: auto;
+    background: $soft;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+    // 첫 장과 마지막 장도 가운데에 놓이도록 양끝을 비운다.
+    > li {
+      flex: none;
+      width: var(--screen);
+      scroll-snap-align: center;
+      opacity: .45;
+      &.is-mobile { width: var(--phone); }
+      &.is-active { opacity: 1; }
+      &:first-child { margin-left: calc((100cqw - var(--screen)) / 2); }
+      &:last-child { margin-right: calc((100cqw - var(--screen)) / 2); }
+      &.is-mobile:first-child { margin-left: calc((100cqw - var(--phone)) / 2); }
+      &.is-mobile:last-child { margin-right: calc((100cqw - var(--phone)) / 2); }
+    }
+  }
+
+  &__frame {
+    display: block;
+    position: relative;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid $line;
+    border-radius: 12px;
+    background: $paper;
+    box-shadow: 0 18px 40px -18px rgb(11 11 12 / 35%);
+  }
+  &__bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    height: 28px;
+    padding-inline: 12px;
+    border-bottom: 1px solid $line;
+    i { width: 8px; height: 8px; border-radius: 50%; background: $line; }
+  }
+  &__window {
+    display: block;
+    aspect-ratio: var(--ratio, 1.7);
+    overflow: hidden;
+    container-type: size;
+    img { display: block; width: 100%; height: auto; }
+  }
+  .is-mobile &__frame { border: 5px solid $ink; border-radius: 26px; }
+  .is-mobile &__window { aspect-ratio: 9 / 19; }
+  &__more {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 5px 14px;
+    border-radius: 99px;
+    background: $ink;
+    color: $paper;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .is-mobile &__more { right: 50%; transform: translateX(50%); white-space: nowrap; }
+
+  &__info { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin-top: 14px; }
+  &__caption { font-weight: 700; span { margin-right: 12px; color: $muted; font-weight: 500; font-variant-numeric: tabular-nums; } }
+  &__arrows { display: flex; gap: 8px; }
+  &__arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    &:hover:not(:disabled) { background: $ink; color: $paper; }
+    &:disabled { opacity: .3; cursor: default; }
+    &::before { content: ''; width: 9px; height: 9px; border: solid currentColor; border-width: 2px 2px 0 0; transform: translateX(-2px) rotate(45deg); }
+    &--prev::before { transform: translateX(2px) rotate(-135deg); }
+  }
+
+  &__viewer {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: $ink;
+    color: $paper;
+    &[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 24px; border-bottom: 1px solid $on-dark-line; }
+    .project-gallery__caption span { color: $on-dark-muted; }
+    .project-gallery__arrow:hover:not(:disabled) { background: $paper; color: $ink; }
+    :is(button, div) { @include focus-ring($paper); }
+  }
+  &__close { min-height: 44px; padding: 0 18px; border: 1px solid currentColor; border-radius: 99px; background: transparent; &:hover { background: $paper; color: $ink; } }
+  .project-gallery__close { color: $paper; &:hover { color: $ink; } }
+  &__page {
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 32px 24px 64px;
+    &:focus-visible { outline-offset: -3px; }
+    img { display: block; width: 100%; max-width: 1280px; height: auto; margin-inline: auto; }
+    img.is-mobile { max-width: 430px; }
+  }
+
+  @include mobile {
+    &__track { gap: 14px; padding-block: 24px; }
+    &__bar { height: 20px; padding-inline: 9px; i { width: 6px; height: 6px; } }
+    &__more { right: 8px; bottom: 8px; padding: 3px 11px; font-size: 13px; }
+    &__viewer header { padding: 10px 14px; }
+    &__viewer .project-gallery__caption span { display: block; }
+    &__page { padding: 14px 14px 48px; }
+  }
+}
+html:has(.project-gallery__viewer[open]) { overflow: hidden; }
 
 .contribution-table {
   border-top: 1px solid $ink;
@@ -281,15 +435,15 @@ body { margin: 0; background: $paper; color: $ink; }
   }
   &__overview {
     display: grid;
-    grid-template-columns: 7fr 5fr;
+    grid-template-columns: 5fr 7fr;
     gap: 56px;
     align-items: start;
     padding: 64px var(--gutter) 96px;
-    img { display: block; width: 100%; border: 1px solid $line; }
-    h2 { margin-block: 40px 16px; }
-    &--text { grid-template-columns: minmax(0, 760px); }
+    h2 { margin-bottom: 16px; }
   }
+  &__gallery { padding: 48px var(--gutter) 0; }
   &__summary { font-size: 21px; }
+  .case-study__links { display: flex; gap: 24px; margin-top: 28px; }
   &__story {
     display: grid;
     grid-template-columns: 5fr 7fr;
@@ -300,7 +454,8 @@ body { margin: 0; background: $paper; color: $ink; }
   }
 
   @include mobile {
-    &__overview { grid-template-columns: 1fr; gap: 28px; padding-block: 28px 64px; }
+    &__gallery { padding-top: 24px; }
+    &__overview { grid-template-columns: 1fr; gap: 28px; padding-block: 40px 64px; }
     &__story { grid-template-columns: 1fr; gap: 16px; padding-block: 40px; }
   }
 }
@@ -376,6 +531,16 @@ body { margin: 0; background: $paper; color: $ink; }
   .hero__line:nth-child(2) > span { animation-delay: .1s; }
   .hero__line:nth-child(3) > span { animation-delay: .2s; }
   .project-item__sign::after { transition: transform .25s; }
+  .project-gallery__track { scroll-behavior: smooth; }
+  .project-gallery__track > li { transition: opacity .3s; }
+  // 마우스를 올리면 긴 화면이 맨 아래까지 천천히 내려간다.
+  .project-gallery__window img { transition: transform .8s ease-out; }
+  @media (hover: hover) {
+    .is-active .project-gallery__frame:hover .project-gallery__window img {
+      transform: translateY(min(0px, 100cqh - 100%));
+      transition: transform var(--pan, 2s) linear .2s;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
