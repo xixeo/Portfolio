@@ -24,7 +24,7 @@ const lines = (text) => text.split('\n').map((line) => line.trim()).filter(Boole
       </h1>
       <div class="hero__intro">
         <p>{{ siteContent.heroIntro }}</p>
-        <a v-if="siteContent.heroLink" class="text-link" href="#projects">{{ siteContent.heroLink }}</a>
+        <a v-if="siteContent.heroLink" class="hero__link" href="#projects">{{ siteContent.heroLink }}</a>
       </div>
       <p v-if="siteContent.heroRole" class="hero__meta">{{ siteContent.heroRole }}</p>
     </section>
@@ -47,7 +47,6 @@ const lines = (text) => text.split('\n').map((line) => line.trim()).filter(Boole
         <h2>{{ siteContent.contactTitle }}</h2>
         <a v-if="siteContent.email" class="contact__mail" :href="`mailto:${siteContent.email}`">{{ siteContent.email }}</a>
       </div>
-      <p class="contact__name" aria-hidden="true">{{ siteContent.brand }}</p>
       <footer>
         <span>{{ siteContent.copyright }}</span>
         <div><a v-if="siteContent.github" :href="siteContent.github">GitHub</a><RouterLink to="/admin">Admin</RouterLink></div>

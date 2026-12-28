@@ -88,7 +88,21 @@ body { margin: 0; background: $paper; color: $ink; }
   &__line { display: block; overflow: clip; padding: .1em var(--gutter) .14em; border-top: 1px solid $ink; }
   &__line > span { display: block; }
   &__intro { position: absolute; top: 32px; right: var(--gutter); width: 270px; }
-  &__intro .text-link { margin-top: 16px; }
+  .hero__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    margin-top: 20px;
+    padding: 6px 24px;
+    border-radius: 99px;
+    background: $ink;
+    color: $paper;
+    font-size: 16px;
+    font-weight: 700;
+    &:hover { background: $accent; }
+    &::after { content: ''; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  }
   &__meta {
     padding: 18px var(--gutter);
     border-top: 1px solid $ink;
@@ -395,10 +409,7 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
   &__row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px; }
   &__mail { font-size: 26px; font-weight: 700; border-bottom: 2px solid currentColor; }
   &__mail:hover { color: $accent; }
-  // 글자 폭이 본문 폭을 채우도록 본문 폭에 비례시킨다.
-  &__name { font-size: calc((100vw - 2 * var(--gutter)) * .358); font-weight: 800; line-height: 1; letter-spacing: -.05em; white-space: nowrap; }
-  .contact__name { margin: 48px 0 0 -.03em; }
-  footer { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px; border-top: 1px solid $ink; font-size: 15px; }
+  footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 72px; padding-block: 16px; border-top: 1px solid $ink; font-size: 15px; }
   footer div { display: flex; gap: 24px; }
   footer a:hover { color: $accent; }
 
@@ -515,16 +526,75 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
   &--primary { background: $ink; color: $paper; &:hover { background: $accent; } }
 }
 
-.admin-actions {
-  display: flex;
-  flex-wrap: wrap;
+.portfolio-page .admin-switch {
+  display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  padding-block: 8px;
-  &__private { padding-inline: 10px; color: $accent; font-size: 15px; font-weight: 700; }
+  gap: 10px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+
+  input[type='checkbox'] {
+    position: relative;
+    flex: none;
+    appearance: none;
+    width: 48px;
+    height: 28px;
+    margin: 0;
+    border: 1px solid #85858c;
+    border-radius: 99px;
+    background: $paper;
+    cursor: inherit;
+    @include focus-ring;
+    &::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #85858c;
+    }
+    &:checked { border-color: $accent; background: $accent; &::before { background: $paper; transform: translateX(20px); } }
+  }
+  &:has(:disabled) { opacity: .6; cursor: wait; }
+}
+
+.admin-actions {
+  &__buttons { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+  &__error { padding-block: 8px; text-align: right; }
+  &__state { min-width: 52px; }
 }
 .case-study > .admin-actions { padding: 8px var(--gutter); border-top: 1px solid $line; }
+// 프로젝트 줄은 전체가 펼치기 버튼이라 관리 버튼을 안에 넣을 수 없다. 같은 칸에 겹쳐 놓고 자리를 비워 둔다.
+.project-item__head--admin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  > h3, .admin-actions__buttons { grid-area: 1 / 1; }
+  .admin-actions { display: contents; }
+  .admin-actions__buttons {
+    align-self: center;
+    justify-self: end;
+    margin-right: 76px;
+    pointer-events: none;
+    > * { pointer-events: auto; }
+  }
+  .project-item__bar { grid-template-columns: 90px 168px 1fr auto 276px 56px; }
+  .project-item__sign { grid-column: -2; }
+
+  // 좁은 화면에서는 같은 줄 안에서 제목 아래에 놓는다.
+  @include tablet {
+    .project-item__bar { grid-template: minmax(116px, auto) 60px / 90px 168px 1fr auto 56px; }
+    .project-item__sign { grid-row: 1 / -1; }
+    .admin-actions__buttons { align-self: end; margin-bottom: 16px; }
+  }
+  @include mobile {
+    .project-item__bar { grid-template: minmax(84px, auto) 56px / 104px 1fr 48px; }
+    .admin-actions__buttons { margin: 0 58px 10px 0; }
+  }
+}
 .project-list__admin { margin-top: 32px; }
 .portfolio-page .admin-notice { margin-top: 24px; padding: 16px 20px; background: $soft; }
 
@@ -611,6 +681,7 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
   .hero__line:nth-child(2) > span { animation-delay: .1s; }
   .hero__line:nth-child(3) > span { animation-delay: .2s; }
   .project-item__sign::after { transition: transform .25s; }
+  .admin-switch input::before { transition: transform .2s; }
   .project-gallery__track { scroll-behavior: smooth; }
   .project-gallery__track > li { transition: opacity .3s; }
   // 마우스를 올리면 긴 화면이 맨 아래까지 천천히 내려간다.

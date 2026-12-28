@@ -117,6 +117,12 @@ export async function saveProject(id, values) {
   return saved
 }
 
+export async function setPublished(id, published) {
+  const saved = normalize(await result(supabase.from('projects').update({ published }).eq('id', id).select(COLUMNS).single()))
+  latest++
+  show(projectStore.list.map((project) => (project.id === id ? saved : project)))
+}
+
 export async function deleteProject(id) {
   await result(supabase.from('projects').update({ deleted_at: new Date().toISOString() }).eq('id', id).select('id').single())
   latest++

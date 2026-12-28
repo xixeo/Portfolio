@@ -57,22 +57,24 @@ const toggle = (slug) => {
       </button>
     </div>
     <article v-for="project in visible" :key="project.slug" class="project-item">
-      <h3>
-        <button
-          type="button"
-          class="project-item__bar"
-          :aria-expanded="openSlug === project.slug"
-          :aria-controls="`project-${project.slug}`"
-          @click="toggle(project.slug)"
-        >
-          <span class="project-item__year">{{ project.year }}</span>
-          <span class="project-item__thumb"><img v-if="project.image" :src="project.image" alt="" loading="lazy" /></span>
-          <span class="project-item__title">{{ project.title }}</span>
-          <span class="project-item__type">{{ project.type }}</span>
-          <span class="project-item__sign" aria-hidden="true" />
-        </button>
-      </h3>
-      <ProjectAdminActions v-if="projectStore.editable" :project="project" />
+      <div class="project-item__head" :class="{ 'project-item__head--admin': projectStore.editable }">
+        <h3>
+          <button
+            type="button"
+            class="project-item__bar"
+            :aria-expanded="openSlug === project.slug"
+            :aria-controls="`project-${project.slug}`"
+            @click="toggle(project.slug)"
+          >
+            <span class="project-item__year">{{ project.year }}</span>
+            <span class="project-item__thumb"><img v-if="project.image" :src="project.image" alt="" loading="lazy" /></span>
+            <span class="project-item__title">{{ project.title }}</span>
+            <span class="project-item__type">{{ project.type }}</span>
+            <span class="project-item__sign" aria-hidden="true" />
+          </button>
+        </h3>
+        <ProjectAdminActions v-if="projectStore.editable" :project="project" />
+      </div>
       <div v-show="openSlug === project.slug" :id="`project-${project.slug}`" class="project-item__panel" :class="{ 'project-item__panel--text': !project.image }">
         <ProjectGallery v-if="project.image" :project="project" />
         <div>
