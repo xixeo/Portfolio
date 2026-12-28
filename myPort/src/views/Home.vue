@@ -2,6 +2,7 @@
 import CareerPath from '@/components/portfolio/CareerPath.vue'
 import LogoutButton from '@/components/portfolio/LogoutButton.vue'
 import ProjectList from '@/components/portfolio/ProjectList.vue'
+import TopNav from '@/components/portfolio/TopNav.vue'
 import { isAdmin } from '@/services/admin'
 import { fetchProjects, projectStore } from '@/services/projects'
 import { siteContent } from '@/services/siteContent'
@@ -11,13 +12,10 @@ const lines = (text) => text.split('\n').map((line) => line.trim()).filter(Boole
 
 <template>
   <main id="top" class="portfolio-page">
-    <nav class="top-nav" aria-label="주요 메뉴">
-      <a class="top-nav__brand" href="#top">{{ siteContent.brand || 'Home' }}</a>
-      <div class="top-nav__links">
-        <a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-        <LogoutButton />
-      </div>
-    </nav>
+    <TopNav brand-href="#top">
+      <a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      <LogoutButton />
+    </TopNav>
     <section class="hero">
       <h1>
         <span v-for="(line, index) in lines(siteContent.heroTitle)" :key="index" class="hero__line"><span>{{ line }}</span></span>

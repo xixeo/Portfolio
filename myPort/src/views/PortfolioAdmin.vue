@@ -2,26 +2,14 @@
 import { onMounted, ref } from 'vue'
 import SiteContentForm from '@/components/portfolio/SiteContentForm.vue'
 import VisitStats from '@/components/portfolio/VisitStats.vue'
+import { useTask } from '@/composables/useTask'
 import { isAdmin, login, logout, session, sessionReady } from '@/services/admin'
 import { supabase } from '@/services/supabase'
 
 const ready = ref(false)
 const email = ref('')
 const password = ref('')
-const busy = ref(false)
-const error = ref('')
-
-async function run(action) {
-  busy.value = true
-  error.value = ''
-  try {
-    await action()
-  } catch (cause) {
-    error.value = cause.message
-  } finally {
-    busy.value = false
-  }
-}
+const { busy, error, run } = useTask()
 
 const submit = () => run(async () => {
   await login(email.value, password.value)

@@ -2,12 +2,13 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import GrowingTextarea from '@/components/portfolio/GrowingTextarea.vue'
+import TopNav from '@/components/portfolio/TopNav.vue'
+import { useTask } from '@/composables/useTask'
+import { contributionLevels } from '@/data/contributionLevels'
 import { isAdmin } from '@/services/admin'
 import { fetchProjects, imageTypes, isUploadable, projectStore, saveProject, sortOrderAfter, storyOf, uploadImage } from '@/services/projects'
-import { siteContent } from '@/services/siteContent'
 
 const areas = ['Design', 'Publishing', 'Frontend', 'Backend', 'DevOps']
-const levels = { lead: '주도', participate: '참여', collaborate: '협업', none: '해당 없음' }
 const FIRST = ''
 
 const route = useRoute()
@@ -16,8 +17,7 @@ const isNew = route.name === 'project-new'
 const project = computed(() => (isNew ? {} : projectStore.list.find(({ slug }) => slug === route.params.slug)))
 
 const draft = ref(null)
-const busy = ref(false)
-const error = ref('')
+const { busy, error, run } = useTask()
 const dragging = ref(false)
 let original = ''
 let originalPlace
@@ -107,37 +107,29 @@ function autoSlug(title) {
   return taken ? `${base}-${unique}` : base
 }
 
-async function save() {
-  busy.value = true
-  error.value = ''
-  try {
-    for (const image of draft.value.images) {
-      if (!files.has(image.key)) continue
-      const src = await uploadImage(files.get(image.key))
-      forget(image)
-      image.src = src
-    }
-    const { story, after, stack, contributions, images, links, slug, ...values } = draft.value
-    const moved = isNew || after !== originalPlace.after || values.featured !== originalPlace.featured
-    const row = await saveProject(project.value.id, {
-      ...values,
-      slug: slug || autoSlug(values.title),
-      stack: stack.split(',').map((item) => item.trim()).filter(Boolean),
-      contributions: contributions.filter(({ level }) => level !== 'none'),
-      details: Object.fromEntries(story.map(({ heading, body }) => [heading, body.trim()]).filter(([, body]) => body)),
-      images: images.map(({ src, caption, mobile }) => ({ src, caption: caption.trim() || '프로젝트 화면', mobile })),
-      links: links.map(({ label, url }) => ({ label, url })),
-      ...(moved && { sort_order: sortOrderAfter(siblingsOf(values.featured), after) })
-    })
-    leaving = true
-    // 저장은 끝났으므로 화면을 옮기지 못한 것을 저장 실패로 알리지 않는다. 화면은 router가 다시 연다.
-    await router.replace({ name: 'project', params: { slug: row.slug } }).catch(console.warn)
-  } catch (cause) {
-    error.value = `저장하지 못했습니다. ${cause.message}`
-  } finally {
-    busy.value = false
+const save = () => run(async () => {
+  for (const image of draft.value.images) {
+    if (!files.has(image.key)) continue
+    const src = await uploadImage(files.get(image.key))
+    forget(image)
+    image.src = src
   }
-}
+  const { story, after, stack, contributions, images, links, slug, ...values } = draft.value
+  const moved = isNew || after !== originalPlace.after || values.featured !== originalPlace.featured
+  const row = await saveProject(project.value.id, {
+    ...values,
+    slug: slug || autoSlug(values.title),
+    stack: stack.split(',').map((item) => item.trim()).filter(Boolean),
+    contributions: contributions.filter(({ level }) => level !== 'none'),
+    details: Object.fromEntries(story.map(({ heading, body }) => [heading, body.trim()]).filter(([, body]) => body)),
+    images: images.map(({ src, caption, mobile }) => ({ src, caption: caption.trim() || '프로젝트 화면', mobile })),
+    links: links.map(({ label, url }) => ({ label, url })),
+    ...(moved && { sort_order: sortOrderAfter(siblingsOf(values.featured), after) })
+  })
+  leaving = true
+  // 저장은 끝났으므로 화면을 옮기지 못한 것을 저장 실패로 알리지 않는다. 화면은 router가 다시 연다.
+  await router.replace({ name: 'project', params: { slug: row.slug } }).catch(console.warn)
+}, '저장하지 못했습니다.')
 
 const cancelTo = isNew ? { name: 'Home', hash: '#projects' } : { name: 'project', params: { slug: route.params.slug } }
 
@@ -157,10 +149,7 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="portfolio-page">
-    <nav class="top-nav" aria-label="주요 메뉴">
-      <RouterLink class="top-nav__brand" to="/">{{ siteContent.brand || 'Home' }}</RouterLink>
-      <div class="top-nav__links"><RouterLink :to="{ name: 'Home', hash: '#projects' }">프로젝트 목록</RouterLink></div>
-    </nav>
+    <TopNav />
     <div v-if="!draft" class="portfolio-subpage">
       <p v-if="!projectStore.settled" role="status">프로젝트를 불러오는 중입니다.</p>
       <p v-else-if="!isAdmin">관리자만 볼 수 있는 화면입니다. <RouterLink class="text-link" to="/admin">로그인</RouterLink></p>
@@ -213,7 +202,7 @@ onBeforeUnmount(() => {
                 <dt>{{ item.label }}</dt>
                 <dd>
                   <select v-model="item.level" :aria-label="`${item.label} 기여`">
-                    <option v-for="(label, value) in levels" :key="value" :value="value">{{ label }}</option>
+                    <option v-for="(label, value) in contributionLevels" :key="value" :value="value">{{ label }}</option>
                   </select>
                   <GrowingTextarea v-if="item.level !== 'none'" v-model="item.description" :aria-label="`${item.label} 기여 내용`" placeholder="기여 내용 (선택)" />
                 </dd>
