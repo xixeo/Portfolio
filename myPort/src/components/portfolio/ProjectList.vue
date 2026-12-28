@@ -26,9 +26,9 @@ const visible = computed(() => {
 })
 const hiddenCount = computed(() => matched.value.length - visible.value.length)
 
-// 목록이 바뀌었을 때 펼쳐진 프로젝트가 사라졌다면 첫 프로젝트를 펼친다.
+// 목록이 바뀌었을 때 펼쳐진 프로젝트가 사라졌다면 화면 캡처가 있는 첫 프로젝트를 펼친다.
 watch(visible, (list) => {
-  if (!list.some(({ id }) => id === openId.value)) openId.value = list[0]?.id ?? null
+  if (!list.some(({ id }) => id === openId.value)) openId.value = (list.find(({ image }) => image) ?? list[0])?.id ?? null
 }, { immediate: true })
 
 const toggle = (id) => {
@@ -59,6 +59,7 @@ const toggle = (id) => {
           @click="toggle(project.id)"
         >
           <span class="project-item__year">{{ project.year }}</span>
+          <span class="project-item__thumb"><img v-if="project.image" :src="project.image" alt="" loading="lazy" /></span>
           <span class="project-item__title">{{ project.title }}</span>
           <span class="project-item__type">{{ project.type }}</span>
           <span class="project-item__sign" aria-hidden="true" />

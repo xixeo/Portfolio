@@ -1,13 +1,27 @@
+import associationImage from '@/assets/images/projects/association-website.webp'
+import archiveImage from '@/assets/images/projects/audiovisual-archive.webp'
 import callTaxiImage from '@/assets/images/projects/call-taxi-app.webp'
+import castingImage from '@/assets/images/projects/casting-company-website.webp'
+import disasterImage from '@/assets/images/projects/disaster-supplies.webp'
+import energyBrokerImage from '@/assets/images/projects/energy-broker.webp'
 import energyImage from '@/assets/images/projects/my-energy-charge.webp'
 import esgImage from '@/assets/images/projects/smart-esg.webp'
 import femsImage from '@/assets/images/projects/ifems.webp'
 import heatPumpImage from '@/assets/images/projects/heat-pump-app.webp'
+import ibmsImage from '@/assets/images/projects/ibms.webp'
 import iotImage from '@/assets/images/projects/iot-monitoring.webp'
+import locationImage from '@/assets/images/projects/location-service.webp'
+import mesImage from '@/assets/images/projects/mes-pop.webp'
+import mytripImage from '@/assets/images/projects/mytrip.webp'
+import ocrImage from '@/assets/images/projects/ocr-pdf-converter.webp'
+import recordsImage from '@/assets/images/projects/records-management.webp'
 import robotImage from '@/assets/images/projects/robot-management.webp'
 import safetyImage from '@/assets/images/projects/safety-environment.webp'
 import safewizImage from '@/assets/images/projects/safewiz.webp'
 import shipImage from '@/assets/images/projects/smart-ship.webp'
+import smartContractImage from '@/assets/images/projects/smart-contract.webp'
+import suppliesImage from '@/assets/images/projects/supplies-management.webp'
+import temperatureImage from '@/assets/images/projects/temperature-monitoring.webp'
 import tokenBankImage from '@/assets/images/projects/token-bank.webp'
 import xrImage from '@/assets/images/projects/xr-education.webp'
 
@@ -24,6 +38,7 @@ const featured = [
     summary: '문서가 거의 남지 않은 시스템을 분석하고, 포털과 관리자 화면을 새로 만들고 있습니다.',
     year: '2026',
     duration: '2026.04 ~ 진행 중',
+    image: archiveImage,
     stack: ['Vue 3', 'TypeScript', 'Vite', 'Pinia', 'KRDS', 'ECharts', 'Spring Boot'],
     contributions: [...lead('Publishing', 'Frontend'), ...participate('Backend')],
     details: {
@@ -43,6 +58,7 @@ const featured = [
     summary: '스캔한 문서를 검색 가능한 PDF로 바꾸고, 문서 종류별로 분류하고 묶는 솔루션입니다.',
     year: '2026',
     duration: '1.0 2025.02 ~ 2025.07, 2.0 2026.10 ~ 2026.12',
+    image: ocrImage,
     stack: ['Java 17', 'Spring Boot', 'Vue', 'Python', 'Flask', 'PaddleOCR (1.0)', 'Tesseract (2.0)', 'PostgreSQL'],
     contributions: lead('Frontend', 'Backend'),
     details: {
@@ -62,6 +78,7 @@ const featured = [
     summary: '기록물의 인수부터 폐기까지 다루는 업무 시스템의 화면 구조를 컴포넌트 중심으로 바꿨습니다.',
     year: '2026',
     duration: '2026.05 완료',
+    image: recordsImage,
     stack: ['Java', 'Spring Boot', 'Thymeleaf', 'QueryDSL', 'JavaScript', 'SCSS', 'TUI Grid', 'PDF.js'],
     contributions: [...lead('Publishing', 'Frontend'), ...participate('Backend')],
     details: {
@@ -79,6 +96,7 @@ const featured = [
     summary: '상담 문의를 받고 관리하는 홈페이지를 기획부터 배포까지 혼자 맡았습니다.',
     year: '2026',
     duration: '2026.10',
+    image: associationImage,
     stack: ['Vue 3', 'Vite', 'SCSS', 'Spring Boot 3.5', 'Spring Security', 'JPA', 'Flyway', 'MariaDB', 'Nginx'],
     contributions: lead('Publishing', 'Frontend', 'Backend', 'DevOps'),
     details: {
@@ -131,27 +149,27 @@ const vueStack = ['Vue', 'Vuetify', 'DevExtreme']
 // 기록에 설명이 없는 프로젝트는 이름, 기간, 맡은 영역, 도구만 싣는다.
 const others = [
   { slug: 'attendance-web-app', title: '출퇴근 모바일 웹앱', type: '모바일 웹', summary: '화면 설계와 프론트엔드, API 연동을 맡았습니다.', year: '2026', duration: '2026.12', stack: [], contributions: participate('Design', 'Frontend') },
-  { slug: 'mytrip', title: 'MYTRIP 여행 일정 관리', type: '개인 프로젝트', summary: '여행 일정을 관리하는 개인 프로젝트입니다. 전체를 혼자 만들었습니다.', year: '2026', duration: '2026.11', stack: ['JavaScript', 'Supabase'], contributions: lead('Design', 'Frontend') },
+  { slug: 'mytrip', title: 'MYTRIP 여행 일정 관리', type: '개인 프로젝트', summary: '여행 일정을 관리하는 개인 프로젝트입니다. 전체를 혼자 만들었습니다.', year: '2026', duration: '2026.11', image: mytripImage, stack: ['JavaScript', 'Supabase'], contributions: lead('Design', 'Frontend') },
   { slug: 'erp-hr', title: 'ERP 인사관리', type: '교육 과정 팀 프로젝트', summary: '인사발령과 조직관리 기능을 맡았습니다.', year: '2025', duration: '2024.12 ~ 2025.01', stack: ['Spring Boot', 'MyBatis', 'Oracle'], contributions: participate('Backend') },
   { slug: 'ifems', title: 'iFEMS 공장 에너지 관리', type: '반응형 웹', summary: '프론트엔드와 반응형 퍼블리싱을 맡았습니다.', year: '2023', duration: '2023.06 ~ 2023.12', image: femsImage, stack: vueStack, contributions: participate('Publishing', 'Frontend') },
   { slug: 'safewiz', title: 'SafeWiz 위험성평가', type: '반응형 웹', summary: '프론트엔드와 반응형 퍼블리싱을 맡았습니다.', year: '2023', duration: '2023.05 ~ 2023.11', image: safewizImage, stack: vueStack, contributions: participate('Publishing', 'Frontend') },
-  { slug: 'ibms', title: 'iBMS 사업관리', type: '반응형 웹', summary: '프론트엔드와 반응형 퍼블리싱을 맡았습니다.', year: '2023', duration: '2022.11 ~ 2023.01', stack: vueStack, contributions: participate('Publishing', 'Frontend') },
+  { slug: 'ibms', title: 'iBMS 사업관리', type: '반응형 웹', summary: '프론트엔드와 반응형 퍼블리싱을 맡았습니다.', year: '2023', duration: '2022.11 ~ 2023.01', image: ibmsImage, stack: vueStack, contributions: participate('Publishing', 'Frontend') },
   { slug: 'safety-environment', title: '스마트 안전환경 관리', type: '반응형 웹', summary: '프론트엔드와 퍼블리싱을 맡았습니다.', year: '2022', duration: '2022.04 ~ 2022.10', image: safetyImage, stack: vueStack, contributions: participate('Publishing', 'Frontend') },
   { slug: 'smart-esg', title: '스마트 ESG 통합플랫폼', type: '반응형 웹', summary: '프론트엔드와 반응형 퍼블리싱을 맡았습니다.', year: '2022', duration: '2022.03 ~ 2022.06', image: esgImage, stack: vueStack, contributions: participate('Publishing', 'Frontend') },
   { slug: 'heat-pump-app', title: '히트펌프 모니터링 앱', type: '모바일 앱', summary: 'UI/UX 디자인을 맡았습니다.', year: '2022', duration: '2022.02 ~ 2022.03', image: heatPumpImage, stack: ['Figma'], contributions: participate('Design') },
-  { slug: 'supplies-management', title: '스마트 물자관리', type: '반응형 웹', summary: '디자인, 프론트엔드, 반응형 퍼블리싱을 맡았습니다.', year: '2022', duration: '2022.01 ~ 2022.02', stack: ['Vue', 'Vuetify', 'Figma'], contributions: participate('Design', 'Publishing', 'Frontend') },
+  { slug: 'supplies-management', title: '스마트 물자관리', type: '반응형 웹', summary: '디자인, 프론트엔드, 반응형 퍼블리싱을 맡았습니다.', year: '2022', duration: '2022.01 ~ 2022.02', image: suppliesImage, stack: ['Vue', 'Vuetify', 'Figma'], contributions: participate('Design', 'Publishing', 'Frontend') },
   { slug: 'iot-monitoring', title: '○○대학교 IoT 모니터링', type: '웹', summary: '디자인, 퍼블리싱, 프론트엔드를 맡았습니다.', year: '2021', duration: '2021.09 ~ 2021.10', image: iotImage, stack: ['Vue', 'Vuetify', 'Figma'], contributions: participate('Design', 'Publishing', 'Frontend') },
-  { slug: 'mes-pop', title: '생산 현장 MES 화면', type: '현장용 화면', summary: '화면 디자인을 맡았습니다.', year: '2021', duration: '2021.09 ~ 2021.10', stack: ['Figma', 'Photoshop'], contributions: participate('Design') },
+  { slug: 'mes-pop', title: '생산 현장 MES 화면', type: '현장용 화면', summary: '화면 디자인을 맡았습니다.', year: '2021', duration: '2021.09 ~ 2021.10', image: mesImage, stack: ['Figma', 'Photoshop'], contributions: participate('Design') },
   { slug: 'call-taxi-app', title: '○○중공업 사내 콜택시 앱', type: '모바일 앱', summary: 'UI/UX 디자인을 맡았습니다.', year: '2021', duration: '2021.08 ~ 2021.09', image: callTaxiImage, stack: ['Figma'], contributions: participate('Design') },
-  { slug: 'temperature-monitoring', title: '○○군청 체온 모니터링', type: '모바일 앱', summary: '화면 디자인을 맡았습니다.', year: '2021', duration: '2021.08', stack: ['Figma'], contributions: participate('Design') },
-  { slug: 'disaster-supplies', title: '○○군청 방재 물품 관리 2.0', type: '웹', summary: '디자인, 퍼블리싱, 프론트엔드를 맡았습니다.', year: '2021', duration: '2021.06 ~ 2021.10', stack: ['Vue', 'Vuetify'], contributions: participate('Design', 'Publishing', 'Frontend') },
+  { slug: 'temperature-monitoring', title: '○○군청 체온 모니터링', type: '모바일 앱', summary: '화면 디자인을 맡았습니다.', year: '2021', duration: '2021.08', image: temperatureImage, stack: ['Figma'], contributions: participate('Design') },
+  { slug: 'disaster-supplies', title: '○○군청 방재 물품 관리 2.0', type: '웹', summary: '디자인, 퍼블리싱, 프론트엔드를 맡았습니다.', year: '2021', duration: '2021.06 ~ 2021.10', image: disasterImage, stack: ['Vue', 'Vuetify'], contributions: participate('Design', 'Publishing', 'Frontend') },
   { slug: 'xr-education', title: '미래자동차 교육 XR 콘텐츠', type: 'XR', summary: 'UI 디자인을 맡았습니다.', year: '2021', duration: '2021.06 ~ 2021.10', image: xrImage, stack: ['Figma', 'Photoshop'], contributions: participate('Design') },
-  { slug: 'location-service', title: '○○군청 위치정보 서비스', type: '웹, 모바일 앱', summary: '디자인과 퍼블리싱을 맡았습니다.', year: '2021', duration: '2021.05 ~ 2021.08', stack: ['Vue', 'Vuetify', 'Figma'], contributions: participate('Design', 'Publishing') },
+  { slug: 'location-service', title: '○○군청 위치정보 서비스', type: '웹, 모바일 앱', summary: '디자인과 퍼블리싱을 맡았습니다.', year: '2021', duration: '2021.05 ~ 2021.08', image: locationImage, stack: ['Vue', 'Vuetify', 'Figma'], contributions: participate('Design', 'Publishing') },
   { slug: 'robot-management', title: '산업용 로봇 관리 시스템', type: '웹', summary: '디자인과 퍼블리싱을 맡았습니다.', year: '2021', duration: '2020.12 ~ 2021.03', image: robotImage, stack: ['Vue', 'Figma'], contributions: participate('Design', 'Publishing') },
   { slug: 'token-bank', title: 'Token Bank 플랫폼', type: '웹', summary: '디자인과 퍼블리싱을 맡았습니다.', year: '2020', duration: '2020.11 ~ 2020.12', image: tokenBankImage, stack: ['Figma', 'SCSS'], contributions: participate('Design', 'Publishing') },
-  { slug: 'smart-contract', title: '○○연구원 스마트계약 화면', type: '웹', summary: '디자인과 퍼블리싱을 맡았습니다.', year: '2020', duration: '2020.11', stack: ['Figma', 'SCSS'], contributions: participate('Design', 'Publishing') },
-  { slug: 'casting-company-website', title: '주조 기업 ○○ 홈페이지', type: '웹', summary: '디자인과 프론트엔드를 맡았습니다.', year: '2020', duration: '2020.10', stack: ['HTML', 'CSS', 'JavaScript'], contributions: participate('Design', 'Frontend') },
-  { slug: 'energy-broker', title: '○○연구원 중개사업자 화면', type: '웹', summary: '디자인과 퍼블리싱을 맡았습니다.', year: '2020', duration: '2020.09 ~ 2020.10', stack: ['Figma', 'SCSS'], contributions: participate('Design', 'Publishing') }
+  { slug: 'smart-contract', title: '○○연구원 스마트계약 화면', type: '웹', summary: '디자인과 퍼블리싱을 맡았습니다.', year: '2020', duration: '2020.11', image: smartContractImage, stack: ['Figma', 'SCSS'], contributions: participate('Design', 'Publishing') },
+  { slug: 'casting-company-website', title: '주조 기업 ○○ 홈페이지', type: '웹', summary: '디자인과 프론트엔드를 맡았습니다.', year: '2020', duration: '2020.10', image: castingImage, stack: ['HTML', 'CSS', 'JavaScript'], contributions: participate('Design', 'Frontend') },
+  { slug: 'energy-broker', title: '○○연구원 중개사업자 화면', type: '웹', summary: '디자인과 퍼블리싱을 맡았습니다.', year: '2020', duration: '2020.09 ~ 2020.10', image: energyBrokerImage, stack: ['Figma', 'SCSS'], contributions: participate('Design', 'Publishing') }
 ]
 
 export const projects = [
