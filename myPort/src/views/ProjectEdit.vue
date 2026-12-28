@@ -242,7 +242,7 @@ onBeforeUnmount(() => {
         <section class="case-study__story">
           <h2>공개 설정</h2>
           <div class="project-edit__settings">
-            <label class="project-edit__check"><input v-model="draft.published" type="checkbox" /> 방문자에게 공개</label>
+            <label class="admin-switch"><input v-model="draft.published" type="checkbox" role="switch" /> 방문자에게 공개</label>
             <label class="project-edit__check"><input v-model="draft.featured" type="checkbox" @change="changeGroup" /> 대표 프로젝트 (홈 첫 화면에 표시)</label>
             <label><span>목록 위치</span>
               <select v-model="draft.after">

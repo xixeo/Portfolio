@@ -24,7 +24,7 @@ const lines = (text) => text.split('\n').map((line) => line.trim()).filter(Boole
       </h1>
       <div class="hero__intro">
         <p>{{ siteContent.heroIntro }}</p>
-        <a v-if="siteContent.heroLink" class="text-link" href="#projects">{{ siteContent.heroLink }}</a>
+        <a v-if="siteContent.heroLink" class="hero__link" href="#projects">{{ siteContent.heroLink }}</a>
       </div>
       <p v-if="siteContent.heroRole" class="hero__meta">{{ siteContent.heroRole }}</p>
     </section>
