@@ -478,12 +478,6 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
   :is(input, select, textarea) { @include focus-ring; }
 }
 
-.portfolio-admin-list {
-  margin-block: 24px;
-  padding: 0;
-  li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-block: 12px; border-top: 1px solid $line; }
-}
-
 .admin-studio {
   h1 { margin-block: 28px; font-size: clamp(38px, 6vw, 80px); font-weight: 800; line-height: 1.05; letter-spacing: -.04em; }
   h2 { font-size: 28px; }
@@ -498,31 +492,115 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
   }
   button.admin-studio__primary { background: $ink; color: $paper; font-weight: 700; }
 
-  &__workspace {
-    display: grid;
-    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-    gap: clamp(20px, 4vw, 56px);
-    align-items: start;
-  }
-  &__tabs { display: flex; gap: 8px; margin-bottom: 32px; }
-  .admin-studio__tabs button[aria-pressed='true'] { background: $ink; color: $paper; }
-  &__tabs button:last-child { margin-left: auto; }
-  &__library { padding: 24px; background: $soft; }
+  &__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
   &__panel { padding-block: 28px; border-top: 1px solid $ink; }
-  &__library-heading, &__actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  &__library-heading { margin-bottom: 12px; }
-  &__library-heading span, &__actions span { color: $muted; }
-  &__project { flex-basis: 100%; }
-  &__project small { margin-left: 8px; color: $muted; font-size: 14px; }
-  &__project small[data-public='true'] { color: $accent; font-weight: 700; }
-  &__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
-  &__upload { padding: 16px; border: 1px dashed #85858c; }
-  &__actions { flex-wrap: wrap; padding-block: 16px; border-top: 1px solid $ink; }
-  .admin-studio__workspace .portfolio-form { max-width: none; margin: 0; }
-  .portfolio-form > h2 { margin-bottom: 20px; }
+  &__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px; border-top: 1px solid $ink; }
+}
+
+// 관리자에게만 보이는 버튼과 안내
+.portfolio-page .admin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 18px;
+  border: 1px solid $ink;
+  background: $paper;
+  font-size: 15px;
+  font-weight: 700;
+  &:hover { background: $soft; }
+  &:disabled { opacity: .4; cursor: default; }
+  &--primary { background: $ink; color: $paper; &:hover { background: $accent; } }
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-block: 8px;
+  &__private { padding-inline: 10px; color: $accent; font-size: 15px; font-weight: 700; }
+}
+.case-study > .admin-actions { padding: 8px var(--gutter); border-top: 1px solid $line; }
+.project-list__admin { margin-top: 32px; }
+.portfolio-page .admin-notice { margin-top: 24px; padding: 16px 20px; background: $soft; }
+
+// 상세 화면과 같은 배치 위에서 바로 고치는 화면
+.project-edit {
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  :is(input:not([type='checkbox'], [type='file']), textarea, select) {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 8px 10px;
+    border: 1px dashed #85858c;
+    border-radius: 0;
+    background: $paper;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    &::placeholder { color: #85858c; opacity: 1; }
+    &:hover { border-color: $ink; }
+    &:focus { border: 1px solid $accent; outline: 2px solid $accent; }
+  }
+  select { appearance: auto; }
+  textarea { overflow: hidden; resize: none; }
+  input[type='checkbox'] { width: 20px; height: 20px; accent-color: $accent; }
+  h1 { padding-block: .16em .2em; }
+  h1 textarea { padding: .06em .08em; }
+  .case-study__meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  label > span { display: block; margin-bottom: 4px; color: $muted; font-size: 14px; font-weight: 500; }
+  .contribution-table dd { display: grid; gap: 8px; }
+  .contribution-table textarea { font-weight: 400; }
+  .case-study__story textarea { max-width: 720px; min-height: 5.5em; }
+
+  &__check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; }
+  &__links { margin-top: 28px; }
+  &__link { display: grid; grid-template-columns: 1fr 2fr auto; gap: 8px; margin-bottom: 8px; }
+
+  &__images { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; margin: 0; padding: 24px; background: $soft; list-style: none; }
+  &__image img { display: block; width: 100%; height: 190px; margin-bottom: 8px; border: 1px solid $line; background: $paper; object-fit: cover; object-position: top; }
+  &__image.is-mobile img { object-fit: contain; }
+  &__image-tools { display: flex; gap: 8px; .admin-button { padding-inline: 14px; } }
+  &__image-tools > :last-child { margin-left: auto; }
+  &__upload {
+    display: grid;
+    place-content: center;
+    min-height: 190px;
+    padding: 20px;
+    border: 1px dashed $ink;
+    background: $paper;
+    text-align: center;
+    font-weight: 700;
+    cursor: pointer;
+    &:hover, &.is-over { background: #e6e6e8; }
+    &:focus-within { outline: 3px solid $accent; outline-offset: 3px; }
+    small { color: $muted; font-size: 14px; font-weight: 400; }
+    input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  }
+
+  &__settings { display: grid; gap: 16px; max-width: 720px; small { display: block; margin-top: 4px; color: $muted; font-size: 14px; } }
+  &__bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px var(--gutter);
+    border-top: 1px solid $ink;
+    background: $paper;
+    p { margin-right: auto; }
+    .admin-button { flex: none; }
+  }
+  [role='alert'] { color: #b3261e; font-weight: 700; }
 
   @include mobile {
-    &__workspace, &__fields { grid-template-columns: minmax(0, 1fr); }
+    .case-study__meta { grid-template-columns: 1fr; }
+    &__link { grid-template-columns: 1fr auto; > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; } }
+    &__images { grid-template-columns: 1fr; padding: 16px; }
   }
 }
 

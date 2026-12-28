@@ -1,19 +1,11 @@
 <script setup>
-import { onMounted, ref } from 'vue'
 import CareerPath from '@/components/portfolio/CareerPath.vue'
 import ProjectList from '@/components/portfolio/ProjectList.vue'
-import { projects as baseProjects } from '@/data/projects'
-import { listPublicProjects } from '@/services/projects'
+import { isAdmin } from '@/services/admin'
+import { projectStore } from '@/services/projects'
 import { siteContent } from '@/services/siteContent'
 
 const lines = (text) => text.split('\n').map((line) => line.trim()).filter(Boolean)
-
-// 코드에 있는 프로젝트를 먼저 보여주고, 관리자 화면에서 등록한 프로젝트는 도착하면 더한다.
-const projects = ref(baseProjects)
-
-onMounted(async () => {
-  projects.value = await listPublicProjects()
-})
 </script>
 
 <template>
@@ -43,7 +35,9 @@ onMounted(async () => {
     </section>
     <section id="projects" class="projects">
       <h2>{{ siteContent.projectsTitle }}</h2>
-      <ProjectList :projects="projects" />
+      <p v-if="isAdmin && projectStore.needsSetup" class="admin-notice" role="status">프로젝트를 DB로 옮기는 SQL을 실행하면 이 화면에서 바로 등록하고 수정할 수 있습니다.</p>
+      <p v-else-if="isAdmin && projectStore.error" class="admin-notice" role="alert">프로젝트를 불러오지 못해 수정할 수 없습니다. {{ projectStore.error }}</p>
+      <ProjectList :projects="projectStore.list" />
     </section>
     <section id="contact" class="contact">
       <div class="contact__row">
