@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import SiteContentForm from '@/components/portfolio/SiteContentForm.vue'
+import VisitStats from '@/components/portfolio/VisitStats.vue'
 import { isAdmin, login, logout, session, sessionReady } from '@/services/admin'
 import { supabase } from '@/services/supabase'
 
@@ -55,6 +56,7 @@ onMounted(async () => {
           <p>프로젝트는 사이트 화면에서 바로 등록하고 수정합니다. <RouterLink class="text-link" :to="{ name: 'Home', hash: '#projects' }">프로젝트 목록으로 가기</RouterLink></p>
           <button type="button" :disabled="busy" @click="run(logout)">로그아웃</button>
         </div>
+        <VisitStats />
         <SiteContentForm />
       </template>
     </div>
