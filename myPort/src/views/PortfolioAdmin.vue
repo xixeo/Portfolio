@@ -1,10 +1,14 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
-import { result, supabase, uploadImage } from '@/services/projects'
+import SiteContentForm from '@/components/portfolio/SiteContentForm.vue'
+import { uploadImage } from '@/services/projects'
+import { result, supabase } from '@/services/supabase'
 
 const session = ref(null)
 const authorized = () => session.value?.user.app_metadata.portfolio_admin === true
 const ready = ref(false)
+const tab = ref('content')
+const tabs = { content: '사이트 문구', projects: '프로젝트' }
 const projects = ref([])
 const email = ref('')
 const password = ref('')
@@ -105,7 +109,7 @@ function remove(project) {
   <main class="portfolio-page">
     <div class="portfolio-subpage admin-studio">
       <RouterLink to="/">← 포트폴리오</RouterLink>
-      <h1>프로젝트 관리</h1>
+      <h1>사이트 관리</h1>
       <p v-if="error" role="alert">{{ error }}</p>
       <p v-if="!supabase">관리자 기능을 사용하려면 Supabase 연결을 설정하세요.</p>
       <p v-else-if="!ready" role="status">로그인 상태를 확인하는 중입니다.</p>
@@ -115,14 +119,20 @@ function remove(project) {
         <button :disabled="busy">로그인</button>
       </form>
       <div v-else-if="!authorized()">
-        <p>이 계정에는 프로젝트 관리 권한이 없습니다.</p>
+        <p>이 계정에는 관리자 권한이 없습니다.</p>
         <button type="button" :disabled="busy" @click="logout">로그아웃</button>
       </div>
-      <div v-else class="admin-studio__workspace">
+      <template v-else>
+      <div class="admin-studio__tabs">
+        <button v-for="(label, name) in tabs" :key="name" type="button" :aria-pressed="tab === name" @click="tab = name">{{ label }}</button>
+        <button type="button" :disabled="busy" @click="logout">로그아웃</button>
+      </div>
+      <SiteContentForm v-show="tab === 'content'" />
+      <div v-show="tab === 'projects'" class="admin-studio__workspace">
         <aside class="admin-studio__library" aria-label="프로젝트 목록">
         <div class="admin-studio__library-heading"><h2>프로젝트</h2><span>{{ projects.length }}</span></div>
         <button class="admin-studio__primary" type="button" :disabled="busy" @click="edit()">＋ 새 프로젝트</button>
-        <button type="button" :disabled="busy" @click="logout">로그아웃</button>
+        <p>코드로 넣은 기본 프로젝트는 여기에 나오지 않지만 사이트에는 그대로 보입니다.</p>
         <ul class="portfolio-admin-list">
           <li v-for="project in projects" :key="project.id">
             <span class="admin-studio__project"><strong>{{ project.title }}</strong><small :data-public="project.published">{{ project.published ? '공개' : '비공개' }}</small></span>
@@ -173,6 +183,7 @@ function remove(project) {
           </fieldset>
         </form>
       </div>
+      </template>
     </div>
   </main>
 </template>
