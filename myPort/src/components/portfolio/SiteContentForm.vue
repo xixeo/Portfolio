@@ -1,26 +1,13 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
+import { useTask } from '@/composables/useTask'
 import { contentGroups, defaultContent } from '@/data/siteContent'
 import { fetchSiteContent, saveSiteContent, siteContent } from '@/services/siteContent'
 
 const form = reactive({ ...siteContent })
 const loaded = ref(false)
-const busy = ref(false)
-const error = ref('')
+const { busy, error, run } = useTask()
 const message = ref('')
-
-async function run(action) {
-  busy.value = true
-  error.value = ''
-  message.value = ''
-  try {
-    await action()
-  } catch (cause) {
-    error.value = cause.message
-  } finally {
-    busy.value = false
-  }
-}
 
 // 불러오지 못한 채 저장하면 이미 저장된 문구를 덮어쓰므로, 불러온 뒤에만 편집을 연다.
 const load = () => run(async () => {
@@ -30,6 +17,7 @@ const load = () => run(async () => {
 })
 
 const save = () => run(async () => {
+  message.value = ''
   await saveSiteContent(form)
   message.value = '저장했습니다. 사이트에 바로 반영됩니다.'
 })

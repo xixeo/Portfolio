@@ -1,24 +1,9 @@
 import { reactive } from 'vue'
 import { defaultContent } from '@/data/siteContent'
+import { createCache, firstLoad } from './firstLoad'
 import { result, supabase } from './supabase'
 
-const FIRST_VISIT_WAIT = 1500
-const CACHE_KEY = 'site-content'
-
-const readCache = () => {
-  try {
-    return JSON.parse(localStorage.getItem(CACHE_KEY))
-  } catch {
-    return null
-  }
-}
-const writeCache = (content) => {
-  try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify(content))
-  } catch {
-    // 저장 공간을 쓸 수 없는 브라우저에서는 매번 새로 불러온다.
-  }
-}
+const cache = createCache('site-content')
 
 // 화면이 함께 쓰는 문구. 저장된 문구를 불러오면 기본값을 덮어쓴다.
 export const siteContent = reactive({ ...defaultContent })
@@ -30,7 +15,7 @@ const apply = (saved) => {
 export async function fetchSiteContent() {
   const content = (await result(supabase.from('site_content').select('content').maybeSingle()))?.content ?? {}
   apply(content)
-  writeCache(content)
+  cache.write(content)
 }
 
 let ready
@@ -39,12 +24,12 @@ let ready
 export function loadSiteContent() {
   if (!supabase) return
   if (!ready) {
-    const cached = readCache()
+    const cached = cache.read()
     if (cached) apply(cached)
     const loading = fetchSiteContent().catch((cause) => {
       console.warn('저장된 문구를 불러오지 못했습니다.', cause)
     })
-    ready = cached ? Promise.resolve() : Promise.race([loading, new Promise((resolve) => setTimeout(resolve, FIRST_VISIT_WAIT))])
+    ready = firstLoad(cached, loading)
   }
   return ready
 }
@@ -56,5 +41,5 @@ export async function saveSiteContent(values) {
   )
   const row = await result(supabase.from('site_content').upsert({ id: true, content }).select('content').single())
   apply(row.content)
-  writeCache(row.content)
+  cache.write(row.content)
 }

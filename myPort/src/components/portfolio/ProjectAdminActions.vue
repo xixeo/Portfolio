@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useTask } from '@/composables/useTask'
 import { deleteProject, setPublished } from '@/services/projects'
 
 const props = defineProps({
@@ -8,37 +9,22 @@ const props = defineProps({
   afterDelete: { type: Object, default: null } // 삭제한 뒤 옮겨 갈 화면
 })
 const router = useRouter()
-const busy = ref(false)
-const error = ref('')
+const { busy, error, run } = useTask()
 const saving = ref(null) // 저장하는 동안 토글에 먼저 보여줄 값
 const published = computed(() => saving.value ?? props.project.published)
 
 async function togglePublished({ target }) {
   saving.value = target.checked
-  busy.value = true
-  error.value = ''
-  try {
-    await setPublished(props.project.id, target.checked)
-  } catch (cause) {
-    error.value = `공개 설정을 바꾸지 못했습니다. ${cause.message}`
-  } finally {
-    saving.value = null
-    busy.value = false
-  }
+  await run(() => setPublished(props.project.id, target.checked), '공개 설정을 바꾸지 못했습니다.')
+  saving.value = null
 }
 
-async function remove() {
+function remove() {
   if (!window.confirm(`“${props.project.title}” 프로젝트를 삭제할까요?`)) return
-  busy.value = true
-  error.value = ''
-  try {
+  return run(async () => {
     await deleteProject(props.project.id)
     if (props.afterDelete) await router.replace(props.afterDelete)
-  } catch (cause) {
-    error.value = `삭제하지 못했습니다. ${cause.message}`
-  } finally {
-    busy.value = false
-  }
+  }, '삭제하지 못했습니다.')
 }
 </script>
 

@@ -1,9 +1,10 @@
 <script setup>
+import { contributionLevels } from '@/data/contributionLevels'
+
 defineProps({
   contributions: { type: Array, default: () => [] },
   stack: { type: Array, default: () => [] }
 })
-const levels = { lead: '주도', participate: '참여', collaborate: '협업', none: '해당 없음' }
 </script>
 
 <template>
@@ -11,7 +12,7 @@ const levels = { lead: '주도', participate: '참여', collaborate: '협업', n
     <div v-for="item in contributions" :key="item.label">
       <dt>{{ item.label }}</dt>
       <dd :class="{ 'is-none': item.level === 'none' }">
-        {{ levels[item.level] }}
+        {{ contributionLevels[item.level] }}
         <p v-if="item.description">{{ item.description }}</p>
       </dd>
     </div>

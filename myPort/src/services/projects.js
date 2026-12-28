@@ -1,12 +1,12 @@
 import { reactive, watch } from 'vue'
 import { projects as codeProjects } from '@/data/projects'
 import { isAdmin, sessionReady } from './admin'
+import { createCache, firstLoad } from './firstLoad'
 import { result, supabase } from './supabase'
 
 // 처음 연결할 때 7초 가까이 걸리기도 한다. 화면은 이 응답을 기다리지 않으므로 넉넉하게 둔다.
 const LOAD_TIMEOUT = 20000
-const FIRST_VISIT_WAIT = 1500
-const CACHE_KEY = 'projects'
+const cache = createCache('projects')
 const MISSING_COLUMN = '42703'
 const DUPLICATE = '23505'
 const SORT_GAP = 10
@@ -23,21 +23,6 @@ const normalize = (project) => ({ ...project, image: project.images[0]?.src ?? '
 const sorted = (list) =>
   [...list].sort((a, b) => b.featured - a.featured || a.sort_order - b.sort_order || a.title.localeCompare(b.title))
 
-const readCache = () => {
-  try {
-    return JSON.parse(localStorage.getItem(CACHE_KEY))
-  } catch {
-    return null
-  }
-}
-const writeCache = (list) => {
-  try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify(list.filter(({ published }) => published)))
-  } catch {
-    // 저장 공간을 쓸 수 없는 브라우저에서는 매번 새로 불러온다.
-  }
-}
-
 // 화면이 함께 쓰는 프로젝트 목록. DB에 연결하지 못하면 지난번 목록이나 코드의 예비 데이터를 보여준다.
 export const projectStore = reactive({
   list: codeProjects,
@@ -49,7 +34,7 @@ export const projectStore = reactive({
 
 const show = (list) => {
   projectStore.list = sorted(list)
-  writeCache(projectStore.list)
+  cache.write(projectStore.list.filter(({ published }) => published))
 }
 
 let latest = 0
@@ -79,7 +64,7 @@ let ready
 export function loadProjects() {
   if (!supabase) return
   if (!ready) {
-    const cached = readCache()
+    const cached = cache.read()
     if (cached) projectStore.list = cached
     const loading = fetchProjects()
     // 로그인하거나 로그아웃하면 볼 수 있는 프로젝트가 달라진다.
@@ -87,7 +72,7 @@ export function loadProjects() {
       projectStore.editable = false
       fetchProjects()
     })
-    ready = cached ? Promise.resolve() : Promise.race([loading, new Promise((resolve) => setTimeout(resolve, FIRST_VISIT_WAIT))])
+    ready = firstLoad(cached, loading)
   }
   return ready
 }

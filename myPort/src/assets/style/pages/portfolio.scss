@@ -1,8 +1,10 @@
 $ink: #0b0b0c;
 $paper: #fff;
 $soft: #f1f1f2;
+$soft-hover: #e6e6e8;
 $muted: #5d5d63;
 $line: #d3d3d6;
+$field-line: #85858c;
 $accent: #6a45f0;
 $on-dark-muted: #b9b9c0;
 $on-dark-line: #3a3a3e;
@@ -213,7 +215,7 @@ body { background: $paper; color: $ink; }
     background: $soft;
     text-align: left;
     > span { align-self: center; }
-    &:hover { background: #e6e6e8; }
+    &:hover { background: $soft-hover; }
   }
   &__thumb {
     height: 92px;
@@ -488,7 +490,7 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
     width: 100%;
     margin-top: 6px;
     padding: .7em;
-    border: 1px solid #85858c;
+    border: 1px solid $field-line;
     border-radius: 0;
     background: $paper;
     color: $ink;
@@ -549,7 +551,7 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
     width: 48px;
     height: 28px;
     margin: 0;
-    border: 1px solid #85858c;
+    border: 1px solid $field-line;
     border-radius: 99px;
     background: $paper;
     cursor: inherit;
@@ -562,7 +564,7 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #85858c;
+      background: $field-line;
     }
     &:checked { border-color: $accent; background: $accent; &::before { background: $paper; transform: translateX(20px); } }
   }
@@ -613,13 +615,13 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
     width: 100%;
     margin: 0;
     padding: 8px 10px;
-    border: 1px dashed #85858c;
+    border: 1px dashed $field-line;
     border-radius: 0;
     background: $paper;
     color: inherit;
     font: inherit;
     letter-spacing: inherit;
-    &::placeholder { color: #85858c; opacity: 1; }
+    &::placeholder { color: $field-line; opacity: 1; }
     &:hover { border-color: $ink; }
     &:focus { border: 1px solid $accent; outline: 2px solid $accent; }
   }
@@ -653,7 +655,7 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
     text-align: center;
     font-weight: 700;
     cursor: pointer;
-    &:hover, &.is-over { background: #e6e6e8; }
+    &:hover, &.is-over { background: $soft-hover; }
     &:focus-within { outline: 3px solid $accent; outline-offset: 3px; }
     small { color: $muted; font-size: 14px; font-weight: 400; }
     input { position: absolute; width: 1px; height: 1px; opacity: 0; }
