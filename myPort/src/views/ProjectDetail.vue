@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import ContributionTable from '@/components/portfolio/ContributionTable.vue'
 import ProjectGallery from '@/components/portfolio/ProjectGallery.vue'
 import { listPublicProjects } from '@/services/projects'
+import { siteContent } from '@/services/siteContent'
 
 const route = useRoute()
 const projects = ref(null)
@@ -21,7 +22,7 @@ onMounted(async () => {
 <template>
   <main class="portfolio-page">
     <nav class="top-nav" aria-label="주요 메뉴">
-      <RouterLink class="top-nav__brand" to="/">YISEO</RouterLink>
+      <RouterLink class="top-nav__brand" to="/">{{ siteContent.brand || 'Home' }}</RouterLink>
       <div class="top-nav__links"><RouterLink :to="{ name: 'Home', hash: '#projects' }">프로젝트 목록</RouterLink></div>
     </nav>
     <p v-if="failed" class="portfolio-subpage" role="alert">프로젝트를 불러오지 못했습니다.</p>
