@@ -21,14 +21,21 @@ $tablet: 1100px;
   &:focus-visible { outline: 3px solid $color; outline-offset: 3px; }
 }
 
-html { scroll-behavior: smooth; }
-body { margin: 0; background: $paper; color: $ink; }
+// 브라우저 기본 여백과 글꼴을 없애 모든 화면이 같은 바탕에서 시작하게 한다.
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+button, input, select, textarea { font: inherit; }
+textarea { resize: vertical; }
 
-// 홈은 기존 LayoutMain 안에서 렌더링되므로 레이아웃의 높이 제한과 사이드 메뉴를 해제한다.
-.v-main:has(.portfolio-page) { background: $paper !important; height: auto; overflow: visible; }
-.contentArea:has(.portfolio-page),
-.contentWrap:has(.portfolio-page) { height: auto !important; display: block !important; }
-.contentWrap:has(.portfolio-page) > .side { display: none !important; }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+body { background: $paper; color: $ink; }
 
 .portfolio-page {
   --gutter: max(48px, calc((100vw - 1440px) / 2 + 48px));
