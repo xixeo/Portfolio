@@ -3,9 +3,6 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
-/** ✏️ SVG 아이콘 로더 추가  */
-import svgLoader from 'vite-svg-loader'
-
 /**
  * ============================================================================================================================================================
  * 👉 vite config
@@ -13,7 +10,7 @@ import svgLoader from 'vite-svg-loader'
  * ============================================================================================================================================================
  */
 export default defineConfig({
-  plugins: [vue(), svgLoader()],
+  plugins: [vue()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
