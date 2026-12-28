@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import ContributionTable from '@/components/portfolio/ContributionTable.vue'
+import LogoutButton from '@/components/portfolio/LogoutButton.vue'
 import ProjectAdminActions from '@/components/portfolio/ProjectAdminActions.vue'
 import ProjectGallery from '@/components/portfolio/ProjectGallery.vue'
 import { projectStore, storyOf } from '@/services/projects'
@@ -15,7 +16,7 @@ const project = computed(() => projectStore.list.find(({ slug }) => slug === rou
   <main class="portfolio-page">
     <nav class="top-nav" aria-label="주요 메뉴">
       <RouterLink class="top-nav__brand" to="/">{{ siteContent.brand || 'Home' }}</RouterLink>
-      <div class="top-nav__links"><RouterLink :to="{ name: 'Home', hash: '#projects' }">프로젝트 목록</RouterLink></div>
+      <div class="top-nav__links"><RouterLink :to="{ name: 'Home', hash: '#projects' }">프로젝트 목록</RouterLink><LogoutButton /></div>
     </nav>
     <p v-if="!project && !projectStore.settled" class="portfolio-subpage" role="status">프로젝트를 불러오는 중입니다.</p>
     <p v-else-if="!project" class="portfolio-subpage">프로젝트를 찾을 수 없습니다.</p>

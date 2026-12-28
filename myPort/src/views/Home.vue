@@ -1,5 +1,6 @@
 <script setup>
 import CareerPath from '@/components/portfolio/CareerPath.vue'
+import LogoutButton from '@/components/portfolio/LogoutButton.vue'
 import ProjectList from '@/components/portfolio/ProjectList.vue'
 import { isAdmin } from '@/services/admin'
 import { fetchProjects, projectStore } from '@/services/projects'
@@ -14,6 +15,7 @@ const lines = (text) => text.split('\n').map((line) => line.trim()).filter(Boole
       <a class="top-nav__brand" href="#top">{{ siteContent.brand || 'Home' }}</a>
       <div class="top-nav__links">
         <a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+        <LogoutButton />
       </div>
     </nav>
     <section class="hero">

@@ -72,10 +72,12 @@ body { margin: 0; background: $paper; color: $ink; }
   &__links { display: flex; gap: 44px; font-size: 15px; }
   a { padding-block: 10px; }
   &__links a:hover { color: $accent; }
+  .top-nav__logout { padding: 10px 0; border: 0; background: none; font-weight: 700; color: $accent; &:hover { color: $ink; } &:disabled { opacity: .5; } }
 
   @include mobile {
     min-height: 64px;
     &__links { gap: 16px; font-size: 14px; }
+    &__links:has(.top-nav__logout) { gap: 11px; font-size: 13px; }
   }
 }
 
