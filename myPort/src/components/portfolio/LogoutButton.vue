@@ -1,18 +1,12 @@
 <script setup>
-import { ref } from 'vue'
+import { useTask } from '@/composables/useTask'
 import { isAdmin, logout } from '@/services/admin'
 
-const busy = ref(false)
+const { busy, error, run } = useTask()
 
 async function leave() {
-  busy.value = true
-  try {
-    await logout()
-  } catch (cause) {
-    window.alert(`로그아웃하지 못했습니다. ${cause.message}`)
-  } finally {
-    busy.value = false
-  }
+  await run(logout, '로그아웃하지 못했습니다.')
+  if (error.value) window.alert(error.value)
 }
 </script>
 
