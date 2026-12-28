@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import ContributionTable from './ContributionTable.vue'
+import ProjectGallery from './ProjectGallery.vue'
 
 const props = defineProps({ projects: { type: Array, required: true } })
 
@@ -66,7 +67,7 @@ const toggle = (id) => {
         </button>
       </h3>
       <div v-show="openId === project.id" :id="`project-${project.id}`" class="project-item__panel" :class="{ 'project-item__panel--text': !project.image }">
-        <img v-if="project.image" :src="project.image" :alt="`${project.title} 프로젝트 화면`" loading="lazy" />
+        <ProjectGallery v-if="project.image" :project="project" />
         <div>
           <p v-if="project.duration" class="project-item__duration">{{ project.duration }}</p>
           <p class="project-item__summary">{{ project.summary }}</p>

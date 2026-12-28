@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import ContributionTable from '@/components/portfolio/ContributionTable.vue'
+import ProjectGallery from '@/components/portfolio/ProjectGallery.vue'
 import { listPublicProjects } from '@/services/projects'
 
 const route = useRoute()
@@ -34,10 +35,10 @@ onMounted(async () => {
           <span>{{ project.duration || project.year }}</span>
         </div>
       </header>
-      <div class="case-study__overview" :class="{ 'case-study__overview--text': !project.image }">
-        <img v-if="project.image" :src="project.image" :alt="`${project.title} 프로젝트 화면`" />
+      <ProjectGallery v-if="project.image" :key="project.slug" class="case-study__gallery" :project="project" />
+      <div class="case-study__overview">
+        <p class="case-study__summary">{{ project.summary }}</p>
         <div>
-          <p class="case-study__summary">{{ project.summary }}</p>
           <h2>기여 범위</h2>
           <ContributionTable :contributions="project.contributions" :stack="project.stack" />
           <p v-if="project.links?.length" class="case-study__links">
