@@ -4,7 +4,8 @@ const lead = (...labels) => labels.map((label) => ({ label, level: 'lead' }))
 const participate = (...labels) => labels.map((label) => ({ label, level: 'participate' }))
 
 // 고객사 이름은 글과 이미지 모두에서 가린다. (예: ○○군청)
-// details의 제목은 관리자 화면(PortfolioAdmin.vue)의 입력 항목과 같아야 한다.
+// 실제로 보이는 프로젝트는 DB에 있다. 이 목록은 DB에 연결하지 못했을 때만 보이는 예비 데이터다.
+// details의 제목은 services/projects.js의 storyHeadings와 같아야 한다.
 const featured = [
   {
     slug: 'audiovisual-archive',

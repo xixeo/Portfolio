@@ -1,11 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import LayoutMain from '@/layout/main/LayoutMain.vue'
 import LayoutLogin from '@/layout/login/LayoutLogin.vue'
+import { loadProjects } from '@/services/projects'
 import { loadSiteContent } from '@/services/siteContent'
 
-// 문구를 먼저 불러와 기본 문구가 잠깐 보였다 바뀌지 않게 한다.
+// 문구와 프로젝트를 먼저 불러와 예전 내용이 잠깐 보였다 바뀌지 않게 한다.
 const withContent = async () => {
-  await loadSiteContent()
+  await Promise.all([loadSiteContent(), loadProjects()])
 }
 
 const router = createRouter({
@@ -14,6 +15,8 @@ const router = createRouter({
     return savedPosition || (to.hash ? { el: to.hash } : { top: 0 })
   },
   routes: [
+    { path: '/projects/new', name: 'project-new', beforeEnter: withContent, component: () => import('@/views/ProjectEdit.vue') },
+    { path: '/projects/:slug/edit', name: 'project-edit', beforeEnter: withContent, component: () => import('@/views/ProjectEdit.vue') },
     { path: '/projects/:slug', name: 'project', beforeEnter: withContent, component: () => import('@/views/ProjectDetail.vue') },
     { path: '/admin', component: () => import('@/views/PortfolioAdmin.vue') },
     {

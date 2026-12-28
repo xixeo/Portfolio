@@ -1,20 +1,14 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import ContributionTable from '@/components/portfolio/ContributionTable.vue'
+import ProjectAdminActions from '@/components/portfolio/ProjectAdminActions.vue'
 import ProjectGallery from '@/components/portfolio/ProjectGallery.vue'
-import { projects as baseProjects } from '@/data/projects'
-import { listPublicProjects } from '@/services/projects'
+import { projectStore, storyOf } from '@/services/projects'
 import { siteContent } from '@/services/siteContent'
 
 const route = useRoute()
-const projects = ref(baseProjects)
-const loaded = ref(false)
-const project = computed(() => projects.value.find(({ slug }) => slug === route.params.slug))
-onMounted(async () => {
-  projects.value = await listPublicProjects()
-  loaded.value = true
-})
+const project = computed(() => projectStore.list.find(({ slug }) => slug === route.params.slug))
 </script>
 
 <template>
@@ -23,9 +17,10 @@ onMounted(async () => {
       <RouterLink class="top-nav__brand" to="/">{{ siteContent.brand || 'Home' }}</RouterLink>
       <div class="top-nav__links"><RouterLink :to="{ name: 'Home', hash: '#projects' }">프로젝트 목록</RouterLink></div>
     </nav>
-    <p v-if="!project && !loaded" class="portfolio-subpage" role="status">프로젝트를 불러오는 중입니다.</p>
+    <p v-if="!project && !projectStore.settled" class="portfolio-subpage" role="status">프로젝트를 불러오는 중입니다.</p>
     <p v-else-if="!project" class="portfolio-subpage">프로젝트를 찾을 수 없습니다.</p>
     <article v-else class="case-study">
+      <ProjectAdminActions v-if="projectStore.editable" :project="project" :after-delete="{ name: 'Home', hash: '#projects' }" />
       <header>
         <h1>{{ project.title }}</h1>
         <div class="case-study__meta">
@@ -44,7 +39,7 @@ onMounted(async () => {
           </p>
         </div>
       </div>
-      <template v-for="(body, heading) in project.details" :key="heading">
+      <template v-for="[heading, body] in storyOf(project)" :key="heading">
         <section v-if="body" class="case-study__story">
           <h2>{{ heading }}</h2>
           <p>{{ body }}</p>

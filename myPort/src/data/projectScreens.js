@@ -1,7 +1,5 @@
-// 프로젝트 화면 캡처 목록. 파일 이름은 <slug>.webp, <slug>-2.webp, <slug>-3.webp 순서이고 첫 장이 대표 이미지다.
-const files = import.meta.glob('@/assets/images/projects/*.webp', { eager: true, import: 'default' })
-const urls = Object.fromEntries(Object.entries(files).map(([path, url]) => [path.split('/').pop(), url]))
-
+// 프로젝트 화면 캡처 목록. 파일은 public/images/projects에 <slug>.webp, <slug>-2.webp, <slug>-3.webp 순서로 있고 첫 장이 대표 이미지다.
+// DB에도 이 주소가 저장되어 있으므로 파일 이름을 바꾸거나 지우지 않는다.
 const mobile = (caption) => ({ caption, mobile: true })
 
 const captions = {
@@ -36,6 +34,6 @@ const captions = {
 
 export const screensOf = (slug) =>
   (captions[slug] ?? []).map((item, index) => ({
-    src: urls[index ? `${slug}-${index + 1}.webp` : `${slug}.webp`],
+    src: `/images/projects/${slug}${index ? `-${index + 1}` : ''}.webp`,
     ...(typeof item === 'string' ? { caption: item, mobile: false } : item)
   }))
