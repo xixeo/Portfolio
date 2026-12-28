@@ -2,20 +2,17 @@
 import { onMounted, ref } from 'vue'
 import CareerPath from '@/components/portfolio/CareerPath.vue'
 import ProjectList from '@/components/portfolio/ProjectList.vue'
+import { projects as baseProjects } from '@/data/projects'
 import { listPublicProjects } from '@/services/projects'
 import { siteContent } from '@/services/siteContent'
 
 const lines = (text) => text.split('\n').map((line) => line.trim()).filter(Boolean)
 
-const projects = ref([])
-const loadFailed = ref(false)
+// 코드에 있는 프로젝트를 먼저 보여주고, 관리자 화면에서 등록한 프로젝트는 도착하면 더한다.
+const projects = ref(baseProjects)
 
 onMounted(async () => {
-  try {
-    projects.value = await listPublicProjects()
-  } catch {
-    loadFailed.value = true
-  }
+  projects.value = await listPublicProjects()
 })
 </script>
 
@@ -46,8 +43,7 @@ onMounted(async () => {
     </section>
     <section id="projects" class="projects">
       <h2>{{ siteContent.projectsTitle }}</h2>
-      <p v-if="loadFailed" role="alert">프로젝트를 불러오지 못했습니다.</p>
-      <ProjectList v-if="projects.length" :projects="projects" />
+      <ProjectList :projects="projects" />
     </section>
     <section id="contact" class="contact">
       <div class="contact__row">

@@ -3,19 +3,17 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import ContributionTable from '@/components/portfolio/ContributionTable.vue'
 import ProjectGallery from '@/components/portfolio/ProjectGallery.vue'
+import { projects as baseProjects } from '@/data/projects'
 import { listPublicProjects } from '@/services/projects'
 import { siteContent } from '@/services/siteContent'
 
 const route = useRoute()
-const projects = ref(null)
-const failed = ref(false)
-const project = computed(() => projects.value?.find(({ slug }) => slug === route.params.slug))
+const projects = ref(baseProjects)
+const loaded = ref(false)
+const project = computed(() => projects.value.find(({ slug }) => slug === route.params.slug))
 onMounted(async () => {
-  try {
-    projects.value = await listPublicProjects()
-  } catch {
-    failed.value = true
-  }
+  projects.value = await listPublicProjects()
+  loaded.value = true
 })
 </script>
 
@@ -25,8 +23,7 @@ onMounted(async () => {
       <RouterLink class="top-nav__brand" to="/">{{ siteContent.brand || 'Home' }}</RouterLink>
       <div class="top-nav__links"><RouterLink :to="{ name: 'Home', hash: '#projects' }">프로젝트 목록</RouterLink></div>
     </nav>
-    <p v-if="failed" class="portfolio-subpage" role="alert">프로젝트를 불러오지 못했습니다.</p>
-    <p v-else-if="!projects" class="portfolio-subpage" role="status">프로젝트를 불러오는 중입니다.</p>
+    <p v-if="!project && !loaded" class="portfolio-subpage" role="status">프로젝트를 불러오는 중입니다.</p>
     <p v-else-if="!project" class="portfolio-subpage">프로젝트를 찾을 수 없습니다.</p>
     <article v-else class="case-study">
       <header>
