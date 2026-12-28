@@ -21,13 +21,13 @@ const error = ref('')
 const dragging = ref(false)
 let original = ''
 let originalPlace
-let saved = false
+let leaving = false // 저장했거나 나가기로 해서 더 묻지 않아도 되는지
 let nextKey = 0
 
 const siblingsOf = (featured) =>
   projectStore.list.filter((item) => item.featured === featured && item.id !== project.value?.id)
 const siblings = computed(() => siblingsOf(draft.value.featured))
-const dirty = () => draft.value && !saved && JSON.stringify(draft.value) !== original
+const dirty = () => draft.value && !leaving && JSON.stringify(draft.value) !== original
 
 function start(source) {
   const contributions = source.contributions ?? []
@@ -129,8 +129,9 @@ async function save() {
       links: links.map(({ label, url }) => ({ label, url })),
       ...(moved && { sort_order: sortOrderAfter(siblingsOf(values.featured), after) })
     })
-    saved = true
-    await router.replace({ name: 'project', params: { slug: row.slug } })
+    leaving = true
+    // 저장은 끝났으므로 화면을 옮기지 못한 것을 저장 실패로 알리지 않는다. 화면은 router가 다시 연다.
+    await router.replace({ name: 'project', params: { slug: row.slug } }).catch(console.warn)
   } catch (cause) {
     error.value = `저장하지 못했습니다. ${cause.message}`
   } finally {
@@ -140,7 +141,10 @@ async function save() {
 
 const cancelTo = isNew ? { name: 'Home', hash: '#projects' } : { name: 'project', params: { slug: route.params.slug } }
 
-onBeforeRouteLeave(() => !dirty() || window.confirm('저장하지 않은 내용이 있습니다. 나갈까요?'))
+onBeforeRouteLeave(() => {
+  if (dirty() && !window.confirm('저장하지 않은 내용이 있습니다. 나갈까요?')) return false
+  leaving = true
+})
 const warn = (event) => {
   if (dirty()) event.preventDefault()
 }

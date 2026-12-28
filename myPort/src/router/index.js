@@ -62,4 +62,14 @@ const router = createRouter({
   ]
 })
 
+// 새 버전이 배포되면 전에 열어 둔 화면이 찾는 파일이 사라진다. 이때는 가려던 화면을 새 버전으로 다시 연다.
+// 처음 연 화면에서 난 오류는 다시 열어도 같으므로 되풀이하지 않는다.
+let missingFile
+window.addEventListener('vite:preloadError', ({ payload }) => {
+  missingFile = payload
+})
+router.onError((error, to, from) => {
+  if (error === missingFile && from.matched.length) window.location.assign(router.resolve(to).href)
+})
+
 export default router
