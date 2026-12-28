@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import GrowingTextarea from '@/components/portfolio/GrowingTextarea.vue'
 import { isAdmin } from '@/services/admin'
-import { imageTypes, isUploadable, projectStore, saveProject, sortOrderAfter, storyOf, uploadImage } from '@/services/projects'
+import { fetchProjects, imageTypes, isUploadable, projectStore, saveProject, sortOrderAfter, storyOf, uploadImage } from '@/services/projects'
 import { siteContent } from '@/services/siteContent'
 
 const areas = ['Design', 'Publishing', 'Frontend', 'Backend', 'DevOps']
@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
       <p v-if="!projectStore.settled" role="status">프로젝트를 불러오는 중입니다.</p>
       <p v-else-if="!isAdmin">관리자만 볼 수 있는 화면입니다. <RouterLink class="text-link" to="/admin">로그인</RouterLink></p>
       <p v-else-if="projectStore.needsSetup">프로젝트를 DB로 옮기는 SQL을 먼저 실행하세요.</p>
-      <p v-else-if="projectStore.error" role="alert">프로젝트를 불러오지 못했습니다. {{ projectStore.error }}</p>
+      <p v-else-if="projectStore.error" role="alert">프로젝트를 불러오지 못했습니다. {{ projectStore.error }} <button type="button" class="admin-button" @click="fetchProjects">다시 불러오기</button></p>
       <p v-else-if="!projectStore.editable" role="status">프로젝트를 불러오는 중입니다.</p>
       <p v-else>프로젝트를 찾을 수 없습니다.</p>
     </div>
