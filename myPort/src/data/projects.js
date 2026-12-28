@@ -1,5 +1,6 @@
 import associationImage from '@/assets/images/projects/association-website.webp'
 import archiveImage from '@/assets/images/projects/audiovisual-archive.webp'
+import attendanceImage from '@/assets/images/projects/attendance-web-app.webp'
 import callTaxiImage from '@/assets/images/projects/call-taxi-app.webp'
 import castingImage from '@/assets/images/projects/casting-company-website.webp'
 import disasterImage from '@/assets/images/projects/disaster-supplies.webp'
@@ -69,6 +70,26 @@ const featured = [
       '결과와 회고':
         '1.0은 이미지 2,921장으로 안정성을 시험했습니다.\n\n' +
         '2.0에서는 표의 선을 지울 때 제목 글자까지 사라지는 문제가 있었습니다. 글자 높이를 기준으로 선을 판정하도록 바꿔 해결했습니다.'
+    }
+  },
+  {
+    slug: 'attendance-web-app',
+    title: '현장 출퇴근 모바일 웹앱',
+    type: '회사 프로젝트',
+    summary: '현장 근무자가 휴대폰으로 출퇴근을 등록하고, 관리자가 승인하면 사내 출근부에 반영되는 웹앱입니다.',
+    year: '2026',
+    duration: '2026.12',
+    image: attendanceImage,
+    stack: ['Vue 3', 'TypeScript', 'Vite', 'SCSS', 'PWA'],
+    contributions: lead('Design', 'Frontend'),
+    details: {
+      '배경과 문제': '현장은 프로젝트마다 바뀌고 근무자도 자주 옮겨 다닙니다. 앱을 설치하지 않고 휴대폰에서 바로 출퇴근을 등록할 방법이 필요했습니다.',
+      '설계와 구현':
+        'QR로 휴대폰을 한 번 등록하면 다음부터는 비밀번호 네 자리로 들어갑니다. 휴대폰 등록, 로그인, 출퇴근, 내 근태 화면을 만들고 사내 시스템의 API와 연결했습니다.\n\n' +
+        '출퇴근은 사업장 반경 안에서만 됩니다. 앱은 10초 안에서 오차가 가장 작은 위치를 골라 보내고, 판정은 서버가 합니다.',
+      '결과와 회고':
+        '사내 시스템에 합쳐 운영 서버에 배포했습니다.\n\n' +
+        '아이폰은 전체 화면으로 연 앱과 Safari의 쿠키가 달라, 열 때마다 다시 등록해야 할 수 있었습니다. 홈 화면 아이콘도 브라우저로 열리게 해서 등록이 유지되도록 했습니다.'
     }
   },
   {
@@ -148,9 +169,7 @@ const vueStack = ['Vue', 'Vuetify', 'DevExtreme']
 
 // 기록에 설명이 없는 프로젝트는 이름, 기간, 맡은 영역, 도구만 싣는다.
 const others = [
-  { slug: 'attendance-web-app', title: '출퇴근 모바일 웹앱', type: '모바일 웹', summary: '화면 설계와 프론트엔드, API 연동을 맡았습니다.', year: '2026', duration: '2026.12', stack: [], contributions: participate('Design', 'Frontend') },
   { slug: 'mytrip', title: 'MYTRIP 여행 일정 관리', type: '개인 프로젝트', summary: '여행 일정을 관리하는 개인 프로젝트입니다. 전체를 혼자 만들었습니다.', year: '2026', duration: '2026.11', image: mytripImage, stack: ['JavaScript', 'Supabase'], contributions: lead('Design', 'Frontend') },
-  { slug: 'erp-hr', title: 'ERP 인사관리', type: '교육 과정 팀 프로젝트', summary: '인사발령과 조직관리 기능을 맡았습니다.', year: '2025', duration: '2024.12 ~ 2025.01', stack: ['Spring Boot', 'MyBatis', 'Oracle'], contributions: participate('Backend') },
   { slug: 'ifems', title: 'iFEMS 공장 에너지 관리', type: '반응형 웹', summary: '프론트엔드와 반응형 퍼블리싱을 맡았습니다.', year: '2023', duration: '2023.06 ~ 2023.12', image: femsImage, stack: vueStack, contributions: participate('Publishing', 'Frontend') },
   { slug: 'safewiz', title: 'SafeWiz 위험성평가', type: '반응형 웹', summary: '프론트엔드와 반응형 퍼블리싱을 맡았습니다.', year: '2023', duration: '2023.05 ~ 2023.11', image: safewizImage, stack: vueStack, contributions: participate('Publishing', 'Frontend') },
   { slug: 'ibms', title: 'iBMS 사업관리', type: '반응형 웹', summary: '프론트엔드와 반응형 퍼블리싱을 맡았습니다.', year: '2023', duration: '2022.11 ~ 2023.01', image: ibmsImage, stack: vueStack, contributions: participate('Publishing', 'Frontend') },
