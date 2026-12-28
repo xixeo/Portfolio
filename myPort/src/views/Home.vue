@@ -47,7 +47,6 @@ const lines = (text) => text.split('\n').map((line) => line.trim()).filter(Boole
         <h2>{{ siteContent.contactTitle }}</h2>
         <a v-if="siteContent.email" class="contact__mail" :href="`mailto:${siteContent.email}`">{{ siteContent.email }}</a>
       </div>
-      <p class="contact__name" aria-hidden="true">{{ siteContent.brand }}</p>
       <footer>
         <span>{{ siteContent.copyright }}</span>
         <div><a v-if="siteContent.github" :href="siteContent.github">GitHub</a><RouterLink to="/admin">Admin</RouterLink></div>

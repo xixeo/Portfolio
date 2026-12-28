@@ -409,10 +409,7 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
   &__row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px; }
   &__mail { font-size: 26px; font-weight: 700; border-bottom: 2px solid currentColor; }
   &__mail:hover { color: $accent; }
-  // 글자 폭이 본문 폭을 채우도록 본문 폭에 비례시킨다.
-  &__name { font-size: calc((100vw - 2 * var(--gutter)) * .358); font-weight: 800; line-height: 1; letter-spacing: -.05em; white-space: nowrap; }
-  .contact__name { margin: 48px 0 0 -.03em; }
-  footer { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px; border-top: 1px solid $ink; font-size: 15px; }
+  footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 72px; padding-block: 16px; border-top: 1px solid $ink; font-size: 15px; }
   footer div { display: flex; gap: 24px; }
   footer a:hover { color: $accent; }
 
