@@ -1,27 +1,24 @@
 <script setup>
-import { computed } from 'vue'
-import { siteContent } from '@/services/siteContent'
+import { computed, inject } from 'vue'
+import SiteText from './SiteText.vue'
+import { contentDraft, siteContent } from '@/services/siteContent'
 
-const careers = computed(() =>
-  [1, 2, 3, 4]
-    .map((number) => ({
-      number,
-      title: siteContent[`career${number}Title`],
-      period: siteContent[`career${number}Period`],
-      description: siteContent[`career${number}Description`]
-    }))
-    .filter(({ title, period, description }) => title || period || description)
+const draft = inject(contentDraft, null)
+const steps = computed(() =>
+  ['career1', 'career2', 'career3', 'career4'].filter(
+    (step) => draft || siteContent[`${step}Title`] || siteContent[`${step}Period`] || siteContent[`${step}Description`]
+  )
 )
 </script>
 
 <template>
   <ol class="career-path">
-    <li v-for="career in careers" :key="career.number">
+    <li v-for="step in steps" :key="step">
       <div>
-        <h3>{{ career.title }}</h3>
-        <p>{{ career.period }}</p>
+        <SiteText :name="`${step}Title`" tag="h3" />
+        <SiteText :name="`${step}Period`" tag="p" />
       </div>
-      <p>{{ career.description }}</p>
+      <SiteText :name="`${step}Description`" tag="p" />
     </li>
   </ol>
 </template>

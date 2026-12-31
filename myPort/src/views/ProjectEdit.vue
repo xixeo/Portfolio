@@ -246,7 +246,7 @@ onBeforeUnmount(() => {
           </div>
         </section>
       </fieldset>
-      <div class="project-edit__bar">
+      <div class="edit-bar">
         <p v-if="error" role="alert">{{ error }}</p>
         <RouterLink class="admin-button" :to="cancelTo">취소</RouterLink>
         <button class="admin-button admin-button--primary" :disabled="busy">{{ busy ? '저장 중…' : '저장' }}</button>

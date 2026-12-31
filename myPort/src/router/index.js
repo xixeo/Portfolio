@@ -16,6 +16,7 @@ const router = createRouter({
     { path: '/projects/new', name: 'project-new', beforeEnter: withContent, component: () => import('@/views/ProjectEdit.vue') },
     { path: '/projects/:slug/edit', name: 'project-edit', beforeEnter: withContent, component: () => import('@/views/ProjectEdit.vue') },
     { path: '/projects/:slug', name: 'project', beforeEnter: withContent, component: () => import('@/views/ProjectDetail.vue') },
+    { path: '/admin/home', name: 'home-edit', beforeEnter: withContent, component: () => import('@/views/HomeEdit.vue') },
     { path: '/admin', component: () => import('@/views/PortfolioAdmin.vue') },
     { path: '/', name: 'Home', beforeEnter: withContent, component: () => import('@/views/Home.vue') }
   ]

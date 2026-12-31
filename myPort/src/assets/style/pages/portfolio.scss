@@ -8,6 +8,7 @@ $field-line: #85858c;
 $accent: #6a45f0;
 $on-dark-muted: #b9b9c0;
 $on-dark-line: #3a3a3e;
+$on-dark-accent: #a48cff;
 $mobile: 800px;
 $tablet: 1100px;
 
@@ -526,11 +527,8 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
     &:hover { background: $soft; }
     &:disabled { opacity: .55; cursor: wait; }
   }
-  button.admin-studio__primary { background: $ink; color: $paper; font-weight: 700; }
 
-  &__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
-  &__panel { padding-block: 28px; border-top: 1px solid $ink; }
-  &__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px; border-top: 1px solid $ink; }
+  &__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; p { margin-right: auto; } }
 }
 
 // 관리자 화면의 방문 통계
@@ -688,6 +686,24 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
 .project-list__admin { margin-top: 32px; }
 .portfolio-page .admin-notice { margin-top: 24px; padding: 16px 20px; background: $soft; }
 
+// 고치는 화면 아래에 붙어 있는 저장 줄
+.edit-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px var(--gutter);
+  border-top: 1px solid $ink;
+  background: $paper;
+  p { margin-right: auto; }
+  .admin-button { flex: none; }
+  [role='alert'] { color: #b3261e; font-weight: 700; }
+}
+
 // 상세 화면과 같은 배치 위에서 바로 고치는 화면
 .project-edit {
   fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -743,20 +759,6 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
   }
 
   &__settings { display: grid; gap: 16px; max-width: 720px; small { display: block; margin-top: 4px; color: $muted; font-size: 14px; } }
-  &__bar {
-    position: sticky;
-    bottom: 0;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    padding: 12px var(--gutter);
-    border-top: 1px solid $ink;
-    background: $paper;
-    p { margin-right: auto; }
-    .admin-button { flex: none; }
-  }
   [role='alert'] { color: #b3261e; font-weight: 700; }
 
   @include mobile {
@@ -764,6 +766,38 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
     &__link { grid-template-columns: 1fr auto; > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; } }
     &__images { grid-template-columns: 1fr; padding: 16px; }
   }
+}
+
+.home-admin { display: flex; justify-content: flex-end; padding: 8px var(--gutter); border-top: 1px solid $line; }
+
+// 홈 화면 위에서 문구를 바로 고치는 화면. 칸 모양은 점선으로만 알려 실제 화면의 크기와 자리를 그대로 둔다.
+.home-edit {
+  :is(textarea, input) {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    outline: 1px dashed currentColor;
+    outline-offset: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    &::placeholder { color: inherit; opacity: .5; }
+    &:hover { background: rgb(133 133 140 / 18%); }
+    &:focus { outline: 3px solid $accent; }
+  }
+  textarea { overflow: hidden; resize: none; }
+  .journey :is(textarea, button):focus { outline-color: $on-dark-accent; }
+  // 내용만큼만 넓어져야 하는 칸
+  :is(.top-nav__brand, .hero__link, .contact__mail, footer) :is(textarea, input) { width: auto; min-width: 4em; max-width: 100%; field-sizing: content; }
+  .hero__line { padding-block: 0; overflow: visible; }
+  .hero__line textarea { padding-block: .1em .14em; outline-offset: -1px; }
+  :is(.career-path, .journey__intro p) textarea { outline-offset: 0; }
+  button.home-edit__add { margin-top: 16px; letter-spacing: 0; line-height: 1.7; color: $ink; }
+  h1 .home-edit__add { margin: 0 var(--gutter) 16px; }
+  footer { flex-wrap: wrap; padding-block: 20px; }
+  footer label { display: flex; align-items: center; gap: 12px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
