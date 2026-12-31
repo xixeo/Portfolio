@@ -256,7 +256,20 @@ body { background: $paper; color: $ink; }
   .project-item__duration { margin-bottom: 8px; color: $muted; font-size: 15px; }
   &__summary { font-size: 19px; }
   .contribution-table { margin-top: 32px; }
-  .text-link { margin-top: 28px; }
+  .project-item__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 28px;
+    padding: 6px 22px;
+    border: 1px solid $ink;
+    border-radius: 99px;
+    font-size: 15px;
+    font-weight: 700;
+    &:hover { background: $ink; color: $paper; }
+    &::after { content: ''; width: 9px; height: 9px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+  }
 
   @include mobile {
     &__bar { grid-template-columns: 104px 1fr 48px; min-height: 84px; padding-left: 10px; }
