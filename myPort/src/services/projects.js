@@ -86,6 +86,38 @@ export function sortOrderAfter(siblings, afterId) {
   return next === undefined ? previous + SORT_GAP : (previous + next) / 2
 }
 
+const savedOrders = new Map() // 저장을 기다리는 프로젝트의, DB에 마지막으로 저장된 순서 값
+let lastMove = Promise.resolve()
+let waitingMoves = 0
+
+// project를 같은 묶음의 target 바로 앞(before)이나 뒤(after)로 옮긴다.
+// 화면에는 바로 보여주고 저장은 누른 순서대로 한다. 저장하지 못하면 원래 자리로 되돌린다.
+export function moveProject({ id, featured, sort_order: current }, target, side) {
+  const siblings = projectStore.list.filter((item) => item.featured === featured && item.id !== id)
+  const after = side === 'after' ? target : siblings[siblings.findIndex((item) => item.id === target.id) - 1]
+  const sort_order = sortOrderAfter(siblings, after?.id)
+  const place = (value) => show(projectStore.list.map((item) => (item.id === id ? { ...item, sort_order: value } : item)))
+  if (!savedOrders.has(id)) savedOrders.set(id, current)
+  waitingMoves++
+  latest++
+  place(sort_order)
+
+  const move = lastMove.then(async () => {
+    try {
+      await result(supabase.from('projects').update({ sort_order }).eq('id', id).select('id').single())
+      savedOrders.set(id, sort_order)
+    } catch (cause) {
+      // 그 사이에 또 옮겼다면 나중 자리를 그대로 둔다.
+      if (projectStore.list.find((item) => item.id === id)?.sort_order === sort_order) place(savedOrders.get(id))
+      throw cause
+    } finally {
+      if (!--waitingMoves) savedOrders.clear()
+    }
+  })
+  lastMove = move.catch(() => {})
+  return move
+}
+
 export async function saveProject(id, values) {
   const table = supabase.from('projects')
   const row = { ...values, image: values.images[0]?.src ?? '' }
