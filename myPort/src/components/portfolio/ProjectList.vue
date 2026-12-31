@@ -1,9 +1,11 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
+import { useProjectOrder } from '@/composables/useProjectOrder'
 import { projectStore, storyOf } from '@/services/projects'
 import ContributionTable from './ContributionTable.vue'
 import ProjectAdminActions from './ProjectAdminActions.vue'
 import ProjectGallery from './ProjectGallery.vue'
+import ProjectOrderControls from './ProjectOrderControls.vue'
 
 const props = defineProps({ projects: { type: Array, required: true } })
 
@@ -35,15 +37,18 @@ watch(visible, (list) => {
   if (!list.some(({ slug }) => slug === openSlug.value)) openSlug.value = (list.find(({ image }) => image) ?? list[0])?.slug ?? null
 }, { immediate: true })
 
+const { dragged, drop, notice, failed, neighbor, step, grab, hover, place, release } = useProjectOrder(visible)
+
 const toggle = (slug) => {
   openSlug.value = openSlug.value === slug ? null : slug
 }
 </script>
 
 <template>
-  <div class="project-list">
+  <div class="project-list" :class="{ 'project-list--sorting': dragged }">
     <div v-if="projectStore.editable" class="project-list__admin">
       <RouterLink class="admin-button admin-button--primary" :to="{ name: 'project-new' }">새 프로젝트</RouterLink>
+      <p>화살표를 눌러<span> 옮기거나 손잡이를 끌어</span> 순서를 바꿉니다. 대표 프로젝트는 항상 앞에 나옵니다.</p>
     </div>
     <div class="project-list__filters" role="group" aria-label="역할로 프로젝트 거르기">
       <button
@@ -56,8 +61,24 @@ const toggle = (slug) => {
         {{ name }}
       </button>
     </div>
-    <article v-for="project in visible" :key="project.slug" class="project-item">
+    <article
+      v-for="project in visible"
+      :key="project.slug"
+      class="project-item"
+      :class="{ 'is-dragged': dragged?.id === project.id, [`is-drop-${drop?.side}`]: drop?.id === project.id }"
+      @dragover="hover(project, $event)"
+      @drop.prevent="place(project)"
+    >
       <div class="project-item__head" :class="{ 'project-item__head--admin': projectStore.editable }">
+        <ProjectOrderControls
+          v-if="projectStore.editable"
+          :title="project.title"
+          :first="!neighbor(project, -1)"
+          :last="!neighbor(project, 1)"
+          @step="(direction, event) => step(project, direction, event)"
+          @grab="grab(project, $event)"
+          @release="release"
+        />
         <h3>
           <button
             type="button"
@@ -75,7 +96,7 @@ const toggle = (slug) => {
         </h3>
         <ProjectAdminActions v-if="projectStore.editable" :project="project" />
       </div>
-      <div v-show="openSlug === project.slug" :id="`project-${project.slug}`" class="project-item__panel" :class="{ 'project-item__panel--text': !project.image }">
+      <div v-show="openSlug === project.slug && !dragged" :id="`project-${project.slug}`" class="project-item__panel" :class="{ 'project-item__panel--text': !project.image }">
         <ProjectGallery v-if="project.image" :project="project" />
         <div>
           <p v-if="project.duration" class="project-item__duration">{{ project.duration }}</p>
@@ -88,5 +109,6 @@ const toggle = (slug) => {
     <button v-if="hiddenCount" type="button" class="project-list__more" @click="expanded = true">
       그 밖의 프로젝트 {{ hiddenCount }}개 더 보기
     </button>
+    <p v-if="projectStore.editable" class="order-notice" :class="{ 'is-failed': failed }" role="status">{{ notice }}</p>
   </div>
 </template>

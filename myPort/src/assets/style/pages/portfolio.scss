@@ -659,8 +659,9 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
 // 프로젝트 줄은 전체가 펼치기 버튼이라 관리 버튼을 안에 넣을 수 없다. 같은 칸에 겹쳐 놓고 자리를 비워 둔다.
 .project-item__head--admin {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  > h3, .admin-actions__buttons { grid-area: 1 / 1; }
+  grid-template-columns: 45px minmax(0, 1fr);
+  > h3, .admin-actions__buttons { grid-area: 1 / 2; }
+  .admin-actions__error { grid-column: 1 / -1; }
   .admin-actions { display: contents; }
   .admin-actions__buttons {
     align-self: center;
@@ -680,10 +681,69 @@ html:has(.project-gallery__viewer[open]) { overflow: hidden; }
   }
   @include mobile {
     .project-item__bar { grid-template: minmax(84px, auto) 56px / 104px 1fr 48px; }
-    .admin-actions__buttons { margin: 0 58px 10px 0; }
+    .admin-actions__buttons { gap: 6px; margin: 0 56px 10px 0; }
+    .admin-actions__state { min-width: 42px; font-size: 14px; }
+    .admin-switch { gap: 6px; }
+    .admin-actions__buttons .admin-button { padding-inline: 11px; font-size: 14px; }
   }
 }
-.project-list__admin { margin-top: 32px; }
+.project-list__admin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 32px;
+  p { color: $muted; font-size: 15px; }
+  @media (hover: none) { p span { display: none; } }
+}
+
+// 프로젝트 순서 바꾸기
+.order-controls {
+  display: grid;
+  grid-auto-rows: 1fr;
+  border-right: 1px solid $line;
+  background: $soft;
+
+  button, &__handle { display: grid; place-items: center; }
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    &::before { content: ''; width: 9px; height: 9px; border: solid currentColor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
+    &:hover:not(:disabled) { background: $ink; color: $paper; }
+    &:disabled { opacity: .25; cursor: default; }
+  }
+  .order-controls__down::before { transform: translateY(-2px) rotate(225deg); }
+  &__handle {
+    cursor: grab;
+    &::before { content: ''; width: 10px; height: 16px; background: radial-gradient(circle, $muted 1.5px, transparent 2px) 0 0 / 5px 5.33px; }
+    &:hover { background: $soft-hover; }
+  }
+  @media (hover: none) { &__handle { display: none; } }
+}
+.project-list--sorting { overflow-anchor: none; }
+.project-item {
+  position: relative;
+  &.is-dragged { opacity: .35; }
+  &.is-drop-before::before, &.is-drop-after::after { content: ''; position: absolute; inset-inline: 0; height: 4px; background: $accent; }
+  &.is-drop-before::before { top: -8px; }
+  &.is-drop-after::after { bottom: -8px; }
+}
+.portfolio-page .order-notice {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 5;
+  max-width: calc(100vw - 40px);
+  padding: 10px 20px;
+  background: $ink;
+  color: $paper;
+  font-size: 15px;
+  font-weight: 700;
+  transform: translateX(-50%);
+  &:empty { padding: 0; }
+  &.is-failed { background: #b3261e; }
+}
 .portfolio-page .admin-notice { margin-top: 24px; padding: 16px 20px; background: $soft; }
 
 // 고치는 화면 아래에 붙어 있는 저장 줄
