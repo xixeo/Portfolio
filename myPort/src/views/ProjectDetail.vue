@@ -33,7 +33,7 @@ const project = computed(() => projectStore.list.find(({ slug }) => slug === rou
           <h2>기여 범위</h2>
           <ContributionTable :contributions="project.contributions" :stack="project.stack" />
           <p v-if="project.links?.length" class="case-study__links">
-            <a v-for="link in project.links" :key="link.url" class="text-link" :href="link.url">{{ link.label }}</a>
+            <a v-for="link in project.links" :key="link.url" class="line-button" :href="link.url">{{ link.label }}</a>
           </p>
         </div>
       </div>
