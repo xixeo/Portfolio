@@ -81,7 +81,7 @@ const toggle = (slug) => {
           <p v-if="project.duration" class="project-item__duration">{{ project.duration }}</p>
           <p class="project-item__summary">{{ project.summary }}</p>
           <ContributionTable :contributions="contributed(project)" :stack="project.stack" />
-          <RouterLink v-if="hasStory(project)" class="project-item__more" :to="{ name: 'project', params: { slug: project.slug } }">자세히 보기</RouterLink>
+          <RouterLink v-if="hasStory(project)" class="line-button" :to="{ name: 'project', params: { slug: project.slug } }">자세히 보기</RouterLink>
         </div>
       </div>
     </article>
