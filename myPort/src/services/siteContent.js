@@ -8,6 +8,11 @@ const cache = createCache('site-content')
 // 화면이 함께 쓰는 문구. 저장된 문구를 불러오면 기본값을 덮어쓴다.
 export const siteContent = reactive({ ...defaultContent })
 
+// 문구 수정 화면이 고치는 중인 문구를 홈의 문구 자리에 건네는 이름
+export const contentDraft = Symbol('contentDraft')
+
+export const linesOf = (text) => text.split('\n').map((line) => line.trim()).filter(Boolean)
+
 const apply = (saved) => {
   for (const name of Object.keys(defaultContent)) siteContent[name] = saved?.[name] ?? defaultContent[name]
 }
@@ -37,7 +42,9 @@ export function loadSiteContent() {
 // 기본값과 다른 문구만 저장해, 고치지 않은 문구는 코드의 기본값을 따라간다.
 export async function saveSiteContent(values) {
   const content = Object.fromEntries(
-    Object.keys(defaultContent).filter((name) => values[name] !== defaultContent[name]).map((name) => [name, values[name]])
+    Object.keys(defaultContent)
+      .map((name) => [name, linesOf(values[name]).join('\n')])
+      .filter(([name, text]) => text !== defaultContent[name])
   )
   const row = await result(supabase.from('site_content').upsert({ id: true, content }).select('content').single())
   apply(row.content)

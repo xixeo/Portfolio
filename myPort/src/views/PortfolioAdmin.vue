@@ -1,6 +1,5 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import SiteContentForm from '@/components/portfolio/SiteContentForm.vue'
 import VisitStats from '@/components/portfolio/VisitStats.vue'
 import { useTask } from '@/composables/useTask'
 import { isAdmin, login, logout, session, sessionReady } from '@/services/admin'
@@ -41,11 +40,12 @@ onMounted(async () => {
       </div>
       <template v-else>
         <div class="admin-studio__bar">
-          <p>프로젝트는 사이트 화면에서 바로 등록하고 수정합니다. <RouterLink class="text-link" :to="{ name: 'Home', hash: '#projects' }">프로젝트 목록으로 가기</RouterLink></p>
+          <p>문구와 프로젝트는 사이트 화면을 보면서 고칩니다.</p>
+          <RouterLink class="admin-button" :to="{ name: 'home-edit' }">홈 문구 수정</RouterLink>
+          <RouterLink class="admin-button" :to="{ name: 'Home', hash: '#projects' }">프로젝트 수정</RouterLink>
           <button type="button" :disabled="busy" @click="run(logout)">로그아웃</button>
         </div>
         <VisitStats />
-        <SiteContentForm />
       </template>
     </div>
   </main>
